@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KiCad Schematic Diff — EDA Toolbox</title>
+<style>
+:root {
+  --bg-base: #0b0f19;
+  --bg-raised: #111827;
+  --bg-surface: #161d2e;
+  --bg-hover: #1c2540;
+  --border: #1e293b;
+  --border-hover: #334155;
+  --accent: #3b82f6;
+  --accent-muted: rgba(59,130,246,0.15);
+  --text: #f1f5f9;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --font: 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono: 'JetBrains Mono','Fira Code','Cascadia Code',monospace;
+  --radius: 10px;
+  --add: #22c55e; --add-bg: rgba(34,197,94,0.08); --add-border: rgba(34,197,94,0.25);
+  --del: #ef4444; --del-bg: rgba(239,68,68,0.08); --del-border: rgba(239,68,68,0.25);
+  --mod: #eab308; --mod-bg: rgba(234,179,8,0.08); --mod-border: rgba(234,179,8,0.25);
+  --topbar-h: 52px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font);background:var(--bg-base);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+
+/* Topbar */
+.topbar{height:var(--topbar-h);background:var(--bg-raised);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0;}
+.topbar a{color:var(--text-dim);text-decoration:none;font-size:13px;display:flex;align-items:center;gap:6px;}
+.topbar a:hover{color:var(--text);}
+.topbar h1{font-size:15px;font-weight:700;letter-spacing:-0.01em;}
+.topbar .spacer{flex:1;}
+.topbar .stats{font-size:12px;color:var(--text-muted);font-family:var(--mono);display:flex;gap:16px;}
+.stat-add{color:var(--add);}
+.stat-del{color:var(--del);}
+.stat-mod{color:var(--mod);}
+
+/* Drop zone */
+.drop-zone{flex:1;display:flex;align-items:center;justify-content:center;gap:32px;padding:32px;}
+.drop-box{width:420px;min-height:240px;border:2px dashed var(--border);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;cursor:pointer;transition:border-color 200ms,background 200ms;}
+.drop-box:hover,.drop-box.dragover{border-color:var(--accent);background:var(--accent-muted);}
+.drop-box h3{font-size:14px;font-weight:600;}
+.drop-box p{font-size:12px;color:var(--text-muted);text-align:center;}
+.drop-box .icon{width:48px;height:48px;border-radius:50%;background:var(--accent-muted);display:flex;align-items:center;justify-content:center;color:var(--accent);}
+.drop-box .file-info{font-size:12px;color:var(--accent);font-family:var(--mono);word-break:break-all;text-align:center;max-width:100%;}
+.drop-box input[type=file]{display:none;}
+.vs-label{font-size:28px;font-weight:900;color:var(--text-muted);opacity:0.3;user-select:none;}
+
+/* Compare button */
+.compare-bar{display:none;padding:12px 16px;background:var(--bg-raised);border-top:1px solid var(--border);text-align:center;flex-shrink:0;}
+.compare-bar.show{display:block;}
+.btn-compare{background:var(--accent);color:#fff;border:none;padding:10px 32px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:opacity 200ms;}
+.btn-compare:hover{opacity:0.9;}
+
+/* Diff view */
+.diff-view{flex:1;display:none;flex-direction:column;overflow:hidden;}
+.diff-view.show{display:flex;}
+
+/* Tabs */
+.diff-tabs{display:flex;gap:0;background:var(--bg-raised);border-bottom:1px solid var(--border);padding:0 16px;flex-shrink:0;}
+.diff-tab{padding:10px 18px;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;transition:color 200ms,border-color 200ms;}
+.diff-tab:hover{color:var(--text-dim);}
+.diff-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.diff-tab .count{font-size:11px;font-family:var(--mono);margin-left:6px;padding:1px 6px;border-radius:8px;background:var(--bg-surface);}
+
+/* Filter bar */
+.filter-bar{display:flex;gap:8px;padding:8px 16px;background:var(--bg-raised);border-bottom:1px solid var(--border);flex-shrink:0;flex-wrap:wrap;align-items:center;}
+.filter-bar input{background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:12px;color:var(--text);font-family:var(--mono);width:220px;}
+.filter-bar input::placeholder{color:var(--text-muted);}
+.filter-chip{font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--border);cursor:pointer;color:var(--text-dim);background:transparent;transition:all 150ms;font-weight:600;}
+.filter-chip.active{background:var(--accent-muted);border-color:var(--accent);color:var(--accent);}
+
+/* Diff list */
+.diff-list{flex:1;overflow-y:auto;padding:8px 16px 24px;}
+.diff-group{margin-bottom:16px;}
+.diff-group-header{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;padding:6px 0;position:sticky;top:0;background:var(--bg-base);z-index:2;}
+
+.diff-item{border:1px solid var(--border);border-radius:8px;margin-bottom:6px;overflow:hidden;transition:border-color 150ms;}
+.diff-item:hover{border-color:var(--border-hover);}
+.diff-item.added{border-left:3px solid var(--add);background:var(--add-bg);}
+.diff-item.removed{border-left:3px solid var(--del);background:var(--del-bg);}
+.diff-item.modified{border-left:3px solid var(--mod);background:var(--mod-bg);}
+
+.diff-item-header{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;user-select:none;}
+.diff-item-header .badge{font-size:10px;font-weight:700;padding:1px 7px;border-radius:6px;text-transform:uppercase;flex-shrink:0;}
+.badge-add{background:rgba(34,197,94,0.2);color:var(--add);}
+.badge-del{background:rgba(239,68,68,0.2);color:var(--del);}
+.badge-mod{background:rgba(234,179,8,0.2);color:var(--mod);}
+.diff-item-header .ref{font-size:13px;font-weight:600;font-family:var(--mono);}
+.diff-item-header .val{font-size:12px;color:var(--text-dim);font-family:var(--mono);}
+.diff-item-header .type-tag{font-size:10px;color:var(--text-muted);margin-left:auto;text-transform:uppercase;letter-spacing:0.04em;flex-shrink:0;}
+.diff-item-header .arrow{color:var(--text-muted);transition:transform 200ms;flex-shrink:0;}
+.diff-item.open .arrow{transform:rotate(90deg);}
+
+.diff-item-body{display:none;padding:0 12px 10px;font-size:12px;line-height:1.6;font-family:var(--mono);}
+.diff-item.open .diff-item-body{display:block;}
+
+.prop-row{display:flex;gap:8px;padding:2px 0;}
+.prop-key{color:var(--text-muted);min-width:120px;flex-shrink:0;}
+.prop-old{color:var(--del);text-decoration:line-through;opacity:0.7;}
+.prop-new{color:var(--add);}
+.prop-arrow{color:var(--text-muted);}
+.prop-unchanged{color:var(--text-dim);}
+
+/* Summary panel */
+.summary-panel{padding:24px;overflow-y:auto;flex:1;}
+.summary-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:24px;}
+.summary-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:4px;}
+.summary-card .num{font-size:28px;font-weight:800;font-family:var(--mono);}
+.summary-card .lbl{font-size:12px;color:var(--text-muted);}
+.summary-section{margin-bottom:20px;}
+.summary-section h3{font-size:13px;font-weight:700;color:var(--text-dim);margin-bottom:8px;}
+.summary-list{font-size:12px;line-height:1.8;color:var(--text-dim);font-family:var(--mono);padding-left:16px;}
+
+/* Title block diff */
+.title-diff{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px;}
+.title-diff h3{font-size:13px;font-weight:700;margin-bottom:8px;color:var(--text-dim);}
+.title-diff-row{display:flex;gap:8px;font-size:12px;font-family:var(--mono);padding:2px 0;}
+
+/* Responsive */
+@media(max-width:768px){
+  .drop-zone{flex-direction:column;gap:16px;}
+  .drop-box{width:100%;min-height:160px;}
+  .vs-label{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../index.html">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    EDA Toolbox
+  </a>
+  <h1>KiCad Schematic Diff</h1>
+  <div class="spacer"></div>
+  <div class="stats" id="stats" style="display:none;">
+    <span class="stat-add" id="stat-add"></span>
+    <span class="stat-del" id="stat-del"></span>
+    <span class="stat-mod" id="stat-mod"></span>
+  </div>
+</div>
+
+<!-- Drop zone -->
+<div class="drop-zone" id="drop-zone">
+  <div class="drop-box" id="drop-old">
+    <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+    <h3>Old / Base Schematic</h3>
+    <p>Drop .kicad_sch file or click to browse</p>
+    <input type="file" accept=".kicad_sch" id="file-old">
+    <div class="file-info" id="info-old"></div>
+  </div>
+  <div class="vs-label">VS</div>
+  <div class="drop-box" id="drop-new">
+    <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+    <h3>New / Changed Schematic</h3>
+    <p>Drop .kicad_sch file or click to browse</p>
+    <input type="file" accept=".kicad_sch" id="file-new">
+    <div class="file-info" id="info-new"></div>
+  </div>
+</div>
+
+<div class="compare-bar" id="compare-bar">
+  <button class="btn-compare" id="btn-compare">Compare Schematics</button>
+</div>
+
+<!-- Diff view -->
+<div class="diff-view" id="diff-view">
+  <div class="diff-tabs">
+    <div class="diff-tab active" data-tab="changes">Changes <span class="count" id="tab-changes-count">0</span></div>
+    <div class="diff-tab" data-tab="summary">Summary</div>
+  </div>
+  <div class="filter-bar" id="filter-bar">
+    <input type="text" id="filter-search" placeholder="Filter by reference, value, net...">
+    <button class="filter-chip active" data-filter="all">All</button>
+    <button class="filter-chip" data-filter="added">Added</button>
+    <button class="filter-chip" data-filter="removed">Removed</button>
+    <button class="filter-chip" data-filter="modified">Modified</button>
+    <button class="filter-chip" data-filter="symbol">Components</button>
+    <button class="filter-chip" data-filter="wire">Wires</button>
+    <button class="filter-chip" data-filter="label">Labels</button>
+    <button class="filter-chip" data-filter="text">Text</button>
+  </div>
+  <div class="diff-list" id="diff-list"></div>
+  <div class="summary-panel" id="summary-panel" style="display:none;"></div>
+</div>
+
+<script>
+// ─── S-Expression Parser ───────────────────────────────────
+function parseSExpr(text) {
+  let pos = 0;
+  const len = text.length;
+
+  function skipWS() {
+    while (pos < len && (text[pos] === ' ' || text[pos] === '\t' || text[pos] === '\n' || text[pos] === '\r')) pos++;
+  }
+
+  function readString() {
+    pos++; // skip "
+    let s = '';
+    while (pos < len && text[pos] !== '"') {
+      if (text[pos] === '\\') { pos++; s += text[pos] || ''; }
+      else s += text[pos];
+      pos++;
+    }
+    pos++; // skip closing "
+    return s;
+  }
+
+  function readAtom() {
+    let start = pos;
+    while (pos < len && text[pos] !== ' ' && text[pos] !== '\t' && text[pos] !== '\n' && text[pos] !== '\r' && text[pos] !== ')' && text[pos] !== '(') pos++;
+    return text.slice(start, pos);
+  }
+
+  function readExpr() {
+    skipWS();
+    if (pos >= len) return null;
+    if (text[pos] === '(') {
+      pos++; // skip (
+      const list = [];
+      skipWS();
+      while (pos < len && text[pos] !== ')') {
+        list.push(readExpr());
+        skipWS();
+      }
+      pos++; // skip )
+      return list;
+    } else if (text[pos] === '"') {
+      return readString();
+    } else {
+      return readAtom();
+    }
+  }
+
+  skipWS();
+  return readExpr();
+}
+
+// ─── Entity Extractor ──────────────────────────────────────
+function findProp(node, name) {
+  if (!Array.isArray(node)) return null;
+  for (let i = 1; i < node.length; i++) {
+    if (Array.isArray(node[i]) && node[i][0] === name) return node[i];
+  }
+  return null;
+}
+
+function getPropVal(node, name) {
+  const p = findProp(node, name);
+  return p ? p[1] : null;
+}
+
+function getProperty(node, propName) {
+  if (!Array.isArray(node)) return null;
+  for (let i = 1; i < node.length; i++) {
+    const c = node[i];
+    if (Array.isArray(c) && c[0] === 'property' && c[1] === propName) {
+      return c[2] || null;
+    }
+  }
+  return null;
+}
+
+function getAt(node) {
+  const at = findProp(node, 'at');
+  if (!at) return null;
+  return { x: parseFloat(at[1]) || 0, y: parseFloat(at[2]) || 0, angle: parseFloat(at[3]) || 0 };
+}
+
+function getUuid(node) {
+  return getPropVal(node, 'uuid');
+}
+
+function getPts(node) {
+  const pts = findProp(node, 'pts');
+  if (!pts) return [];
+  const points = [];
+  for (let i = 1; i < pts.length; i++) {
+    const xy = pts[i];
+    if (Array.isArray(xy) && xy[0] === 'xy') {
+      points.push({ x: parseFloat(xy[1]) || 0, y: parseFloat(xy[2]) || 0 });
+    }
+  }
+  return points;
+}
+
+function getAllProperties(node) {
+  const props = {};
+  if (!Array.isArray(node)) return props;
+  for (let i = 1; i < node.length; i++) {
+    const c = node[i];
+    if (Array.isArray(c) && c[0] === 'property') {
+      props[c[1]] = c[2] || '';
+    }
+  }
+  return props;
+}
+
+function extractTitleBlock(root) {
+  const tb = findProp(root, 'title_block');
+  if (!tb) return {};
+  const info = {};
+  for (let i = 1; i < tb.length; i++) {
+    const c = tb[i];
+    if (Array.isArray(c)) {
+      if (c[0] === 'comment') info['comment_' + c[1]] = c[2] || '';
+      else info[c[0]] = c[1] || '';
+    }
+  }
+  return info;
+}
+
+function extractEntities(root) {
+  const entities = {
+    titleBlock: extractTitleBlock(root),
+    symbols: [],   // placed components
+    wires: [],
+    junctions: [],
+    labels: [],
+    globalLabels: [],
+    noConnects: [],
+    texts: [],
+    libSymbols: [],
+  };
+
+  if (!Array.isArray(root)) return entities;
+
+  for (let i = 1; i < root.length; i++) {
+    const node = root[i];
+    if (!Array.isArray(node)) continue;
+    const type = node[0];
+
+    if (type === 'symbol' && findProp(node, 'lib_id')) {
+      const ref = getProperty(node, 'Reference') || '?';
+      const val = getProperty(node, 'Value') || '';
+      const fp = getProperty(node, 'Footprint') || '';
+      const libId = getPropVal(node, 'lib_id') || '';
+      const at = getAt(node);
+      const uuid = getUuid(node);
+      const allProps = getAllProperties(node);
+      entities.symbols.push({ type: 'symbol', ref, value: val, footprint: fp, libId, at, uuid, props: allProps });
+    } else if (type === 'wire') {
+      const pts = getPts(node);
+      const uuid = getUuid(node);
+      entities.wires.push({ type: 'wire', pts, uuid });
+    } else if (type === 'junction') {
+      const at = getAt(node);
+      const uuid = getUuid(node);
+      entities.junctions.push({ type: 'junction', at, uuid });
+    } else if (type === 'label') {
+      const name = node[1];
+      const at = getAt(node);
+      const uuid = getUuid(node);
+      entities.labels.push({ type: 'label', name, at, uuid });
+    } else if (type === 'global_label') {
+      const name = node[1];
+      const at = getAt(node);
+      const uuid = getUuid(node);
+      const shape = getPropVal(node, 'shape');
+      entities.globalLabels.push({ type: 'global_label', name, at, uuid, shape });
+    } else if (type === 'no_connect') {
+      const at = getAt(node);
+      const uuid = getUuid(node);
+      entities.noConnects.push({ type: 'no_connect', at, uuid });
+    } else if (type === 'text') {
+      const content = node[1];
+      const at = getAt(node);
+      const uuid = getUuid(node);
+      entities.texts.push({ type: 'text', content, at, uuid });
+    } else if (type === 'lib_symbols') {
+      for (let j = 1; j < node.length; j++) {
+        if (Array.isArray(node[j]) && node[j][0] === 'symbol') {
+          entities.libSymbols.push(node[j][1]);
+        }
+      }
+    }
+  }
+
+  return entities;
+}
+
+// ─── Diff Engine ───────────────────────────────────────────
+function wireKey(w) {
+  const sorted = w.pts.slice().sort((a, b) => a.x - b.x || a.y - b.y);
+  return sorted.map(p => `${p.x},${p.y}`).join(';');
+}
+
+function junctionKey(j) { return `${j.at.x},${j.at.y}`; }
+function noConnectKey(n) { return `${n.at.x},${n.at.y}`; }
+function labelKey(l) { return `${l.name}@${l.at.x},${l.at.y}`; }
+function globalLabelKey(g) { return `${g.name}@${g.at.x},${g.at.y}`; }
+function textKey(t) { return `${t.content}@${t.at.x},${t.at.y}`; }
+
+function diffArrayByKey(oldArr, newArr, keyFn) {
+  const oldMap = new Map();
+  const newMap = new Map();
+  oldArr.forEach(e => oldMap.set(keyFn(e), e));
+  newArr.forEach(e => newMap.set(keyFn(e), e));
+
+  const added = [], removed = [];
+  for (const [k, v] of newMap) {
+    if (!oldMap.has(k)) added.push(v);
+  }
+  for (const [k, v] of oldMap) {
+    if (!newMap.has(k)) removed.push(v);
+  }
+  return { added, removed };
+}
+
+function diffSymbols(oldSyms, newSyms) {
+  const oldByRef = new Map();
+  const newByRef = new Map();
+  oldSyms.forEach(s => oldByRef.set(s.ref, s));
+  newSyms.forEach(s => newByRef.set(s.ref, s));
+
+  const added = [], removed = [], modified = [];
+
+  for (const [ref, s] of newByRef) {
+    if (!oldByRef.has(ref)) {
+      added.push(s);
+    } else {
+      const old = oldByRef.get(ref);
+      const changes = [];
+      if (old.value !== s.value) changes.push({ key: 'Value', old: old.value, new: s.value });
+      if (old.footprint !== s.footprint) changes.push({ key: 'Footprint', old: old.footprint, new: s.footprint });
+      if (old.libId !== s.libId) changes.push({ key: 'Library', old: old.libId, new: s.libId });
+      if (old.at && s.at) {
+        if (old.at.x !== s.at.x || old.at.y !== s.at.y) changes.push({ key: 'Position', old: `${old.at.x}, ${old.at.y}`, new: `${s.at.x}, ${s.at.y}` });
+        if (old.at.angle !== s.at.angle) changes.push({ key: 'Rotation', old: `${old.at.angle}°`, new: `${s.at.angle}°` });
+      }
+      // diff other properties
+      const allKeys = new Set([...Object.keys(old.props), ...Object.keys(s.props)]);
+      const skip = new Set(['Reference', 'Value', 'Footprint']);
+      for (const k of allKeys) {
+        if (skip.has(k)) continue;
+        if ((old.props[k] || '') !== (s.props[k] || '')) {
+          changes.push({ key: k, old: old.props[k] || '(empty)', new: s.props[k] || '(empty)' });
+        }
+      }
+      if (changes.length > 0) modified.push({ ref, old, new: s, changes });
+    }
+  }
+
+  for (const [ref, s] of oldByRef) {
+    if (!newByRef.has(ref)) removed.push(s);
+  }
+
+  return { added, removed, modified };
+}
+
+function diffTitleBlock(oldTB, newTB) {
+  const allKeys = new Set([...Object.keys(oldTB), ...Object.keys(newTB)]);
+  const changes = [];
+  for (const k of allKeys) {
+    if ((oldTB[k] || '') !== (newTB[k] || '')) {
+      changes.push({ key: k, old: oldTB[k] || '(empty)', new: newTB[k] || '(empty)' });
+    }
+  }
+  return changes;
+}
+
+function computeDiff(oldE, newE) {
+  const sym = diffSymbols(oldE.symbols, newE.symbols);
+  const wires = diffArrayByKey(oldE.wires, newE.wires, wireKey);
+  const junctions = diffArrayByKey(oldE.junctions, newE.junctions, junctionKey);
+  const labels = diffArrayByKey(oldE.labels, newE.labels, labelKey);
+  const globalLabels = diffArrayByKey(oldE.globalLabels, newE.globalLabels, globalLabelKey);
+  const noConnects = diffArrayByKey(oldE.noConnects, newE.noConnects, noConnectKey);
+  const texts = diffArrayByKey(oldE.texts, newE.texts, textKey);
+  const titleBlock = diffTitleBlock(oldE.titleBlock, newE.titleBlock);
+
+  const oldLibSet = new Set(oldE.libSymbols);
+  const newLibSet = new Set(newE.libSymbols);
+  const libAdded = [...newLibSet].filter(x => !oldLibSet.has(x));
+  const libRemoved = [...oldLibSet].filter(x => !newLibSet.has(x));
+
+  return { symbols: sym, wires, junctions, labels, globalLabels, noConnects, texts, titleBlock, libAdded, libRemoved, oldE, newE };
+}
+
+// ─── UI ────────────────────────────────────────────────────
+let fileOldText = null, fileNewText = null;
+const dropOld = document.getElementById('drop-old');
+const dropNew = document.getElementById('drop-new');
+const fileOldInput = document.getElementById('file-old');
+const fileNewInput = document.getElementById('file-new');
+const compareBar = document.getElementById('compare-bar');
+
+function setupDrop(box, input, infoEl, cb) {
+  box.addEventListener('click', () => input.click());
+  box.addEventListener('dragover', e => { e.preventDefault(); box.classList.add('dragover'); });
+  box.addEventListener('dragleave', () => box.classList.remove('dragover'));
+  box.addEventListener('drop', e => {
+    e.preventDefault();
+    box.classList.remove('dragover');
+    const f = e.dataTransfer.files[0];
+    if (f) loadFile(f, infoEl, cb);
+  });
+  input.addEventListener('change', () => {
+    if (input.files[0]) loadFile(input.files[0], infoEl, cb);
+  });
+}
+
+function loadFile(file, infoEl, cb) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    infoEl.textContent = file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+    cb(reader.result);
+    checkReady();
+  };
+  reader.readAsText(file);
+}
+
+function checkReady() {
+  if (fileOldText && fileNewText) compareBar.classList.add('show');
+  else compareBar.classList.remove('show');
+}
+
+setupDrop(dropOld, fileOldInput, document.getElementById('info-old'), t => { fileOldText = t; });
+setupDrop(dropNew, fileNewInput, document.getElementById('info-new'), t => { fileNewText = t; });
+
+// Compare
+let currentDiff = null;
+let allDiffItems = [];
+
+document.getElementById('btn-compare').addEventListener('click', () => {
+  const oldTree = parseSExpr(fileOldText);
+  const newTree = parseSExpr(fileNewText);
+  const oldE = extractEntities(oldTree);
+  const newE = extractEntities(newTree);
+  currentDiff = computeDiff(oldE, newE);
+  renderDiff(currentDiff);
+});
+
+function renderDiff(diff) {
+  document.getElementById('drop-zone').style.display = 'none';
+  compareBar.classList.remove('show');
+  document.getElementById('diff-view').classList.add('show');
+
+  allDiffItems = buildDiffItems(diff);
+  const totalAdd = allDiffItems.filter(d => d.status === 'added').length;
+  const totalDel = allDiffItems.filter(d => d.status === 'removed').length;
+  const totalMod = allDiffItems.filter(d => d.status === 'modified').length;
+
+  document.getElementById('stats').style.display = 'flex';
+  document.getElementById('stat-add').textContent = '+' + totalAdd + ' added';
+  document.getElementById('stat-del').textContent = '-' + totalDel + ' removed';
+  document.getElementById('stat-mod').textContent = '~' + totalMod + ' modified';
+  document.getElementById('tab-changes-count').textContent = allDiffItems.length;
+
+  renderFilteredItems();
+  renderSummary(diff, totalAdd, totalDel, totalMod);
+}
+
+function buildDiffItems(diff) {
+  const items = [];
+
+  // Title block changes as a single item
+  if (diff.titleBlock.length > 0) {
+    items.push({ status: 'modified', category: 'meta', label: 'Title Block', sublabel: '', entityType: 'meta', changes: diff.titleBlock });
+  }
+
+  // Symbol changes
+  diff.symbols.added.forEach(s => items.push({ status: 'added', category: 'symbol', label: s.ref, sublabel: s.value, entityType: 'symbol', entity: s }));
+  diff.symbols.removed.forEach(s => items.push({ status: 'removed', category: 'symbol', label: s.ref, sublabel: s.value, entityType: 'symbol', entity: s }));
+  diff.symbols.modified.forEach(m => items.push({ status: 'modified', category: 'symbol', label: m.ref, sublabel: m.new.value, entityType: 'symbol', changes: m.changes, oldEntity: m.old, newEntity: m.new }));
+
+  // Labels
+  diff.labels.added.forEach(l => items.push({ status: 'added', category: 'label', label: l.name, sublabel: `${l.at.x}, ${l.at.y}`, entityType: 'label', entity: l }));
+  diff.labels.removed.forEach(l => items.push({ status: 'removed', category: 'label', label: l.name, sublabel: `${l.at.x}, ${l.at.y}`, entityType: 'label', entity: l }));
+
+  // Global labels
+  diff.globalLabels.added.forEach(g => items.push({ status: 'added', category: 'label', label: g.name, sublabel: 'global ' + (g.shape || ''), entityType: 'global_label', entity: g }));
+  diff.globalLabels.removed.forEach(g => items.push({ status: 'removed', category: 'label', label: g.name, sublabel: 'global ' + (g.shape || ''), entityType: 'global_label', entity: g }));
+
+  // Texts
+  diff.texts.added.forEach(t => items.push({ status: 'added', category: 'text', label: t.content.slice(0, 40), sublabel: `${t.at.x}, ${t.at.y}`, entityType: 'text', entity: t }));
+  diff.texts.removed.forEach(t => items.push({ status: 'removed', category: 'text', label: t.content.slice(0, 40), sublabel: `${t.at.x}, ${t.at.y}`, entityType: 'text', entity: t }));
+
+  // Wires
+  diff.wires.added.forEach(w => {
+    const p = w.pts;
+    const lbl = p.length >= 2 ? `(${p[0].x},${p[0].y})→(${p[p.length-1].x},${p[p.length-1].y})` : 'wire';
+    items.push({ status: 'added', category: 'wire', label: lbl, sublabel: '', entityType: 'wire', entity: w });
+  });
+  diff.wires.removed.forEach(w => {
+    const p = w.pts;
+    const lbl = p.length >= 2 ? `(${p[0].x},${p[0].y})→(${p[p.length-1].x},${p[p.length-1].y})` : 'wire';
+    items.push({ status: 'removed', category: 'wire', label: lbl, sublabel: '', entityType: 'wire', entity: w });
+  });
+
+  // Junctions
+  diff.junctions.added.forEach(j => items.push({ status: 'added', category: 'wire', label: `Junction (${j.at.x}, ${j.at.y})`, sublabel: '', entityType: 'junction', entity: j }));
+  diff.junctions.removed.forEach(j => items.push({ status: 'removed', category: 'wire', label: `Junction (${j.at.x}, ${j.at.y})`, sublabel: '', entityType: 'junction', entity: j }));
+
+  // No connects
+  diff.noConnects.added.forEach(n => items.push({ status: 'added', category: 'wire', label: `No Connect (${n.at.x}, ${n.at.y})`, sublabel: '', entityType: 'no_connect', entity: n }));
+  diff.noConnects.removed.forEach(n => items.push({ status: 'removed', category: 'wire', label: `No Connect (${n.at.x}, ${n.at.y})`, sublabel: '', entityType: 'no_connect', entity: n }));
+
+  // Library symbols
+  diff.libAdded.forEach(l => items.push({ status: 'added', category: 'symbol', label: l, sublabel: 'lib symbol', entityType: 'lib_symbol' }));
+  diff.libRemoved.forEach(l => items.push({ status: 'removed', category: 'symbol', label: l, sublabel: 'lib symbol', entityType: 'lib_symbol' }));
+
+  // Sort: modified first, then added, then removed
+  const order = { modified: 0, added: 1, removed: 2 };
+  items.sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3));
+  return items;
+}
+
+function renderFilteredItems() {
+  const search = document.getElementById('filter-search').value.toLowerCase();
+  const activeChip = document.querySelector('.filter-chip.active');
+  const filter = activeChip ? activeChip.dataset.filter : 'all';
+
+  const filtered = allDiffItems.filter(item => {
+    if (filter !== 'all') {
+      if (filter === 'added' || filter === 'removed' || filter === 'modified') {
+        if (item.status !== filter) return false;
+      } else {
+        if (item.category !== filter && item.entityType !== filter) return false;
+      }
+    }
+    if (search) {
+      const hay = (item.label + ' ' + item.sublabel).toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+
+  const list = document.getElementById('diff-list');
+  list.innerHTML = '';
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:48px;color:var(--text-muted);font-size:14px;">No changes match the current filter</div>';
+    return;
+  }
+
+  // Group by category
+  const groups = new Map();
+  const catOrder = ['meta', 'symbol', 'label', 'text', 'wire'];
+  const catNames = { meta: 'Metadata', symbol: 'Components', label: 'Labels & Nets', text: 'Text Annotations', wire: 'Wires & Connections' };
+
+  filtered.forEach(item => {
+    const cat = item.category;
+    if (!groups.has(cat)) groups.set(cat, []);
+    groups.get(cat).push(item);
+  });
+
+  for (const cat of catOrder) {
+    if (!groups.has(cat)) continue;
+    const items = groups.get(cat);
+    const group = document.createElement('div');
+    group.className = 'diff-group';
+    group.innerHTML = `<div class="diff-group-header">${catNames[cat] || cat} (${items.length})</div>`;
+
+    items.forEach(item => {
+      const el = document.createElement('div');
+      el.className = `diff-item ${item.status}`;
+
+      const badgeCls = item.status === 'added' ? 'badge-add' : item.status === 'removed' ? 'badge-del' : 'badge-mod';
+      const badgeText = item.status === 'added' ? 'ADD' : item.status === 'removed' ? 'DEL' : 'MOD';
+
+      let bodyHTML = '';
+      if (item.changes) {
+        bodyHTML = item.changes.map(c =>
+          `<div class="prop-row"><span class="prop-key">${esc(c.key)}</span><span class="prop-old">${esc(c.old)}</span><span class="prop-arrow">→</span><span class="prop-new">${esc(c.new)}</span></div>`
+        ).join('');
+      } else if (item.entity) {
+        const e = item.entity;
+        if (e.type === 'symbol') {
+          bodyHTML = `<div class="prop-row"><span class="prop-key">Library</span><span class="prop-unchanged">${esc(e.libId)}</span></div>`;
+          bodyHTML += `<div class="prop-row"><span class="prop-key">Footprint</span><span class="prop-unchanged">${esc(e.footprint)}</span></div>`;
+          if (e.at) bodyHTML += `<div class="prop-row"><span class="prop-key">Position</span><span class="prop-unchanged">${e.at.x}, ${e.at.y} (${e.at.angle}°)</span></div>`;
+        } else if (e.at) {
+          bodyHTML = `<div class="prop-row"><span class="prop-key">Position</span><span class="prop-unchanged">${e.at.x}, ${e.at.y}</span></div>`;
+        }
+        if (e.pts && e.pts.length) {
+          bodyHTML += `<div class="prop-row"><span class="prop-key">Points</span><span class="prop-unchanged">${e.pts.map(p => `(${p.x},${p.y})`).join(' → ')}</span></div>`;
+        }
+      }
+
+      el.innerHTML = `
+        <div class="diff-item-header">
+          <span class="badge ${badgeCls}">${badgeText}</span>
+          <span class="ref">${esc(item.label)}</span>
+          <span class="val">${esc(item.sublabel)}</span>
+          <span class="type-tag">${item.entityType}</span>
+          <span class="arrow">▶</span>
+        </div>
+        <div class="diff-item-body">${bodyHTML}</div>
+      `;
+
+      el.querySelector('.diff-item-header').addEventListener('click', () => el.classList.toggle('open'));
+      group.appendChild(el);
+    });
+
+    list.appendChild(group);
+  }
+}
+
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderSummary(diff, totalAdd, totalDel, totalMod) {
+  const panel = document.getElementById('summary-panel');
+  const oldE = diff.oldE, newE = diff.newE;
+
+  let html = '<div class="summary-cards">';
+  html += `<div class="summary-card"><div class="num" style="color:var(--add)">${totalAdd}</div><div class="lbl">Added</div></div>`;
+  html += `<div class="summary-card"><div class="num" style="color:var(--del)">${totalDel}</div><div class="lbl">Removed</div></div>`;
+  html += `<div class="summary-card"><div class="num" style="color:var(--mod)">${totalMod}</div><div class="lbl">Modified</div></div>`;
+  html += `<div class="summary-card"><div class="num">${newE.symbols.length}</div><div class="lbl">Components (new)</div></div>`;
+  html += `<div class="summary-card"><div class="num">${oldE.symbols.length}</div><div class="lbl">Components (old)</div></div>`;
+  html += `<div class="summary-card"><div class="num">${newE.wires.length}</div><div class="lbl">Wires (new)</div></div>`;
+  html += '</div>';
+
+  // Title block
+  if (diff.titleBlock.length > 0) {
+    html += '<div class="title-diff"><h3>Title Block Changes</h3>';
+    diff.titleBlock.forEach(c => {
+      html += `<div class="title-diff-row"><span class="prop-key">${esc(c.key)}</span><span class="prop-old">${esc(c.old)}</span><span class="prop-arrow">→</span><span class="prop-new">${esc(c.new)}</span></div>`;
+    });
+    html += '</div>';
+  }
+
+  // Component changes
+  if (diff.symbols.added.length) {
+    html += '<div class="summary-section"><h3>Added Components</h3><ul class="summary-list">';
+    diff.symbols.added.forEach(s => html += `<li>${esc(s.ref)} — ${esc(s.value)} (${esc(s.footprint)})</li>`);
+    html += '</ul></div>';
+  }
+  if (diff.symbols.removed.length) {
+    html += '<div class="summary-section"><h3>Removed Components</h3><ul class="summary-list">';
+    diff.symbols.removed.forEach(s => html += `<li>${esc(s.ref)} — ${esc(s.value)} (${esc(s.footprint)})</li>`);
+    html += '</ul></div>';
+  }
+  if (diff.symbols.modified.length) {
+    html += '<div class="summary-section"><h3>Modified Components</h3><ul class="summary-list">';
+    diff.symbols.modified.forEach(m => html += `<li>${esc(m.ref)}: ${m.changes.map(c => c.key).join(', ')}</li>`);
+    html += '</ul></div>';
+  }
+
+  // Lib symbol changes
+  if (diff.libAdded.length) {
+    html += '<div class="summary-section"><h3>New Library Symbols</h3><ul class="summary-list">';
+    diff.libAdded.forEach(l => html += `<li>${esc(l)}</li>`);
+    html += '</ul></div>';
+  }
+  if (diff.libRemoved.length) {
+    html += '<div class="summary-section"><h3>Removed Library Symbols</h3><ul class="summary-list">';
+    diff.libRemoved.forEach(l => html += `<li>${esc(l)}</li>`);
+    html += '</ul></div>';
+  }
+
+  // Net/label changes
+  if (diff.labels.added.length || diff.labels.removed.length) {
+    html += '<div class="summary-section"><h3>Label Changes</h3><ul class="summary-list">';
+    diff.labels.added.forEach(l => html += `<li style="color:var(--add)">+ ${esc(l.name)}</li>`);
+    diff.labels.removed.forEach(l => html += `<li style="color:var(--del)">- ${esc(l.name)}</li>`);
+    html += '</ul></div>';
+  }
+
+  panel.innerHTML = html;
+}
+
+// Tab switching
+document.querySelectorAll('.diff-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.diff-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const which = tab.dataset.tab;
+    document.getElementById('diff-list').style.display = which === 'changes' ? '' : 'none';
+    document.getElementById('filter-bar').style.display = which === 'changes' ? '' : 'none';
+    document.getElementById('summary-panel').style.display = which === 'summary' ? '' : 'none';
+  });
+});
+
+// Filter chips
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderFilteredItems();
+  });
+});
+
+document.getElementById('filter-search').addEventListener('input', renderFilteredItems);
+</script>
+</body>
+</html>
