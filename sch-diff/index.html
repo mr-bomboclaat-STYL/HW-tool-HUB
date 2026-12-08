@@ -1110,7 +1110,7 @@ function buildDiffPanel() {
   const body = document.getElementById('diff-body');
   let html = '';
 
-  function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
   if (diffResult.symbols.modified.length) {
     html += '<div class="diff-group"><div class="diff-group-title">Modified Components (' + diffResult.symbols.modified.length + ')</div>';
