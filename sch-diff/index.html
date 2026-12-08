@@ -742,7 +742,7 @@ function renderSummary(diff, totalAdd, totalDel, totalMod) {
   }
   if (diff.symbols.modified.length) {
     html += '<div class="summary-section"><h3>Modified Components</h3><ul class="summary-list">';
-    diff.symbols.modified.forEach(m => html += `<li>${esc(m.ref)}: ${m.changes.map(c => c.key).join(', ')}</li>`);
+    diff.symbols.modified.forEach(m => html += `<li>${esc(m.ref)}: ${m.changes.map(c => esc(c.key)).join(', ')}</li>`);
     html += '</ul></div>';
   }
 
