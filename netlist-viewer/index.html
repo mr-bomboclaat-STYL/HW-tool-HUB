@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netlist Viewer — EDA Toolbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=14">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+</head>
+<body>
+
+<!-- ───── Topbar ───── -->
+<header class="topbar">
+  <a href="../" class="topbar-home" title="Back to EDA Toolbox" aria-label="Back to dashboard">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </a>
+  <div class="topbar-brand">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+      <line x1="4" y1="22" x2="4" y2="15"/>
+    </svg>
+    <span class="brand-name">Netlist Viewer</span>
+    <span class="brand-tag">v1.0</span>
+  </div>
+
+  <div class="topbar-controls">
+    <div class="topbar-actions">
+      <button id="btn-open" class="tb-btn" title="Open .asc / .zip file (Ctrl+O)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Open
+      </button>
+      <button id="btn-compare" class="tb-btn" disabled title="Compare with another .asc file">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Compare
+      </button>
+      <button id="btn-export" class="tb-btn" disabled title="Export BOM to CSV">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export
+      </button>
+      <button id="btn-print" class="tb-btn" disabled title="Print (Ctrl+P)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print
+      </button>
+    </div>
+
+    <div class="topbar-search">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search components, signals, values…" disabled>
+      <kbd class="search-hint">/</kbd>
+    </div>
+
+    <div class="view-toggle" id="view-toggle">
+      <button class="vt-btn active" data-view="bom">BOM</button>
+      <button class="vt-btn" data-view="nets">Nets</button>
+      <button class="vt-btn" data-view="sch">Schematic</button>
+      <button class="vt-btn" data-view="pdf" id="btn-pdf-tab" style="display:none">PDF</button>
+      <div class="vt-indicator"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ───── Drop zone (shown when no file loaded) ───── -->
+<div id="drop-zone" class="drop-zone">
+  <div class="drop-content">
+    <svg class="drop-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+      <line x1="12" y1="18" x2="12" y2="12"/>
+      <polyline points="9 15 12 12 15 15"/>
+    </svg>
+    <h2>Open a PADS Netlist File</h2>
+    <p>Drag &amp; drop a <strong>.asc</strong> or <strong>.zip</strong> file here, or click <em>Open</em></p>
+    <span class="drop-formats">.asc &mdash; PADS PowerPCB ASCII &nbsp;|&nbsp; .zip &mdash; PADS Logic Project &nbsp;|&nbsp; .pdf &mdash; Schematic PDF</span>
+  </div>
+</div>
+
+<!-- ───── Main area (hidden until file loaded) ───── -->
+<main id="main-area" class="main-area hidden">
+  <!-- Stats bar -->
+  <div id="stats-bar" class="stats-bar">
+    <div class="stat-card">
+      <span class="stat-value" id="stat-parts">0</span>
+      <span class="stat-label">Components</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-signals">0</span>
+      <span class="stat-label">Signals</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-connections">0</span>
+      <span class="stat-label">Connections</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-dnf">0</span>
+      <span class="stat-label">DNF</span>
+    </div>
+  </div>
+
+  <!-- Filter bar (BOM view) -->
+  <div id="filter-bar" class="filter-bar">
+    <div class="filter-group">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="fit">FIT</button>
+      <button class="chip chip-warn" data-filter="dnf">DNF</button>
+    </div>
+    <span class="filter-sep"></span>
+    <div class="filter-group" id="prefix-filters"></div>
+    <span class="filter-count" id="filter-count"></span>
+  </div>
+
+  <!-- BOM view -->
+  <div id="bom-view" class="view-content">
+    <div class="table-wrap">
+      <table id="bom-table">
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-ref sortable" data-sort="refdes">Ref Des</th>
+            <th class="col-val sortable" data-sort="value">Value</th>
+            <th class="col-pkg sortable" data-sort="package">Package</th>
+            <th class="col-tol sortable" data-sort="tolerance">Tolerance</th>
+            <th class="col-fit sortable" data-sort="fit">Fit/DNF</th>
+            <th class="col-nets sortable" data-sort="nets">Nets</th>
+          </tr>
+        </thead>
+        <tbody id="bom-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Nets view -->
+  <div id="nets-view" class="view-content hidden">
+    <div class="table-wrap">
+      <table id="nets-table">
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-sig sortable" data-sort="name">Signal</th>
+            <th class="col-type sortable" data-sort="type">Type</th>
+            <th class="col-pins sortable" data-sort="pins">Pins</th>
+            <th class="col-comps">Components</th>
+          </tr>
+        </thead>
+        <tbody id="nets-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Schematic view -->
+  <div id="sch-view" class="view-content hidden">
+    <div id="sch-import-bar" class="sch-import-bar hidden">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Load a PDF schematic for interactive component overlay</span>
+      <button id="btn-import-pdf" class="tb-btn">Import PDF</button>
+    </div>
+    <div id="sch-warn" class="sch-warn hidden">
+      <span id="sch-warn-text"></span>
+      <button id="sch-warn-close" aria-label="Dismiss">&times;</button>
+    </div>
+    <div id="sch-container"></div>
+  </div>
+
+  <!-- PDF view -->
+  <div id="pdf-view" class="view-content hidden">
+    <div id="pdf-container">
+      <p class="pdf-placeholder">Load a PDF schematic to view it here</p>
+    </div>
+  </div>
+
+  <!-- Compare banner -->
+  <div id="compare-banner" class="compare-banner hidden">
+    <span id="compare-text"></span>
+    <button id="compare-close" class="chip">Close Compare</button>
+  </div>
+</main>
+
+<!-- ───── Side panel ───── -->
+<aside id="side-panel" class="side-panel hidden">
+  <div class="panel-header">
+    <h3 id="panel-title">Details</h3>
+    <button id="panel-close" class="panel-close" aria-label="Close panel">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="panel-body" class="panel-body"></div>
+</aside>
+
+<!-- ───── Status bar ───── -->
+<footer class="statusbar">
+  <span id="status-left">No file loaded</span>
+  <span id="status-right">EDA Toolbox &middot; Netlist Viewer</span>
+</footer>
+
+<input type="file" id="file-input" accept=".asc,.zip,.pdf" hidden>
+<input type="file" id="compare-input" accept=".asc" hidden>
+<input type="file" id="pdf-import-input" accept=".pdf" hidden>
+<script type="module" src="js/app.js?v=14"></script>
+</body>
+</html>

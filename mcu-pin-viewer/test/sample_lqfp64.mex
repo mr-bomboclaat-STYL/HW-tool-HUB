@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tools>
+  <pins name="Pins" version="12.0">
+    <pins_profile>
+      <processor_version id="MK64FN1M0VLL12" name="MK64FN1M0VLL12"/>
+      <package name="LQFP64"/>
+    </pins_profile>
+    <functions>
+      <function name="BOARD_InitPins">
+        <description>Configures pin routing and optionally pin electrical features.</description>
+        <pins>
+          <pin peripheral="UART0" signal="TX" pin_num="1" pin_signal="PTB17/SPI1_SIN/UART0_TX/FBa_AD16/EWM_OUT_b/TPM_CLKIN1" label="DEBUG_TX"/>
+          <pin peripheral="UART0" signal="RX" pin_num="2" pin_signal="PTB16/SPI1_SOUT/UART0_RX/FBa_AD17/EWM_IN/TPM_CLKIN0" label="DEBUG_RX"/>
+          <pin peripheral="SPI0" signal="SCK" pin_num="5" pin_signal="PTC5/LLWU_P9/SPI0_SCK/LPTMR0_ALT2/FB_AD10/CMP0_OUT/FTM0_CH2" label="SPI_CLK"/>
+          <pin peripheral="SPI0" signal="SIN" pin_num="6" pin_signal="PTC6/LLWU_P10/SPI0_SOUT/PDB0_EXTRG/FB_AD9/I2S0_RX_BCLK/FTM2_FLT0" label="SPI_MISO"/>
+          <pin peripheral="SPI0" signal="SOUT" pin_num="7" pin_signal="PTC7/SPI0_SIN/FB_AD8/I2S0_RX_FS/FTM2_FLT0" label="SPI_MOSI"/>
+          <pin peripheral="SPI0" signal="PCS0" pin_num="8" pin_signal="PTC4/LLWU_P8/SPI0_PCS0/UART1_TX/FTM0_CH3/FB_AD11/CMP1_OUT" label="SPI_CS0"/>
+          <pin peripheral="I2C0" signal="SCL" pin_num="11" pin_signal="PTB0/LLWU_P5/I2C0_SCL/FTM1_CH0/FB_AD13/UART0_CTS_b/UART0_COL_b/FTM1_QD_PHA" label="I2C_SCL"/>
+          <pin peripheral="I2C0" signal="SDA" pin_num="12" pin_signal="PTB1/I2C0_SDA/FTM1_CH1/FB_AD12/UART0_RTS_b/FTM1_QD_PHB" label="I2C_SDA"/>
+          <pin peripheral="ADC0" signal="SE8" pin_num="15" pin_signal="PTC0/EXTRG_IN/USB_SOF_OUT/CMP0_OUT/I2S0_TXD1/FB_AD14/UART1_CTS_b/ADC0_SE14b" label="ANA_IN0"/>
+          <pin peripheral="ADC0" signal="SE9" pin_num="16" pin_signal="PTC1/LLWU_P6/SPI0_PCS3/UART1_RTS_b/FTM0_CH0/FB_AD13/I2S0_TXD0/ADC0_SE15b" label="ANA_IN1"/>
+          <pin peripheral="FTM0" signal="CH0" pin_num="20" pin_signal="PTC1/LLWU_P6/SPI0_PCS3/UART1_RTS_b/FTM0_CH0/FB_AD13/I2S0_TXD0/ADC0_SE15b" label="PWM_OUT0"/>
+          <pin peripheral="FTM0" signal="CH1" pin_num="21" pin_signal="PTC2/SPI0_PCS2/UART1_CTS_b/FTM0_CH1/FB_AD12" label="PWM_OUT1"/>
+          <pin peripheral="GPIO" signal="GPIO_D4" pin_num="25" pin_signal="PTD4/LLWU_P14/SPI0_PCS1/UART0_RTS_b/FTM0_CH4/FB_AD2/EWM_IN/SPI1_PCS0" label="LED_RED"/>
+          <pin peripheral="GPIO" signal="GPIO_D5" pin_num="26" pin_signal="PTD5/SPI0_PCS2/UART0_CTS_b/UART0_COL_b/FTM0_CH5/FB_AD1/EWM_OUT_b/SPI1_SCK" label="LED_GREEN"/>
+          <pin peripheral="GPIO" signal="GPIO_D6" pin_num="27" pin_signal="PTD6/LLWU_P15/SPI0_SOUT/UART0_RX/FTM0_CH6/FB_AD0/FTM0_FLT0/SPI1_SOUT" label="LED_BLUE"/>
+          <pin peripheral="ENET" signal="RMII_RXD1" pin_num="30" pin_signal="PTA12/CAN0_TX/FTM1_CH0/RMII0_RXD1/MII0_RXD1/I2C2_SCL/I2S0_TXD0/FTM1_QD_PHA" label="ETH_RXD1"/>
+          <pin peripheral="ENET" signal="RMII_RXD0" pin_num="31" pin_signal="PTA13/LLWU_P4/CAN0_RX/FTM1_CH1/RMII0_RXD0/MII0_RXD0/I2C2_SDA/I2S0_TX_FS/FTM1_QD_PHB" label="ETH_RXD0"/>
+          <pin peripheral="ENET" signal="RMII_TXD0" pin_num="32" pin_signal="PTA16/SPI0_SOUT/UART0_CTS_b/UART0_COL_b/RMII0_TXD0/MII0_TXD0/I2S0_RX_FS/I2S0_RXD1" label="ETH_TXD0"/>
+          <pin peripheral="USB" signal="DP" pin_num="38" pin_signal="USB0_DP" label="USB_DP" direction="IO"/>
+          <pin peripheral="USB" signal="DM" pin_num="39" pin_signal="USB0_DM" label="USB_DM" direction="IO"/>
+          <pin peripheral="CAN0" signal="TX" pin_num="44" pin_signal="PTA12/CAN0_TX/FTM1_CH0/RMII0_RXD1/MII0_RXD1/I2C2_SCL/I2S0_TXD0/FTM1_QD_PHA" label="CAN_TX"/>
+          <pin peripheral="CAN0" signal="RX" pin_num="45" pin_signal="PTA13/LLWU_P4/CAN0_RX/FTM1_CH1/RMII0_RXD0/MII0_RXD0/I2C2_SDA/I2S0_TX_FS/FTM1_QD_PHB" label="CAN_RX"/>
+          <pin peripheral="POWER" signal="VDD" pin_num="50" pin_signal="VDD_3" label="VDD_3V3"/>
+          <pin peripheral="POWER" signal="VSS" pin_num="51" pin_signal="VSS_3" label="GND"/>
+          <pin peripheral="POWER" signal="VDD" pin_num="52" pin_signal="VDDA" label="VDDA_3V3"/>
+          <pin peripheral="POWER" signal="VSS" pin_num="53" pin_signal="VSSA" label="VSSA"/>
+          <pin peripheral="RESET" signal="RESET" pin_num="60" pin_signal="RESET_b" label="nRESET" direction="I"/>
+          <pin peripheral="SWD" signal="SWD_CLK" pin_num="61" pin_signal="PTA0/UART0_CTS_b/FTM0_CH5/JTAG_TCLK/SWD_CLK" label="SWDCLK" direction="I"/>
+          <pin peripheral="SWD" signal="SWD_DIO" pin_num="62" pin_signal="PTA3/UART0_RTS_b/FTM0_CH0/JTAG_TMS/SWD_DIO" label="SWDIO" direction="IO"/>
+        </pins>
+      </function>
+      <function name="BOARD_InitSDIO">
+        <description>SDIO interface pins</description>
+        <pins>
+          <pin peripheral="ESDHC" signal="D0" pin_num="34" pin_signal="PTE0/SPI1_PCS1/UART1_TX/SDHC0_D1/TRACE_CLKOUT/I2C1_SDA/RTC_CLKOUT" label="SD_D0"/>
+          <pin peripheral="ESDHC" signal="D1" pin_num="35" pin_signal="PTE1/LLWU_P0/SPI1_SOUT/UART1_RX/SDHC0_D0/TRACE_D3/I2C1_SCL" label="SD_D1"/>
+          <pin peripheral="ESDHC" signal="CLK" pin_num="36" pin_signal="PTE2/LLWU_P1/SPI1_SCK/UART1_CTS_b/SDHC0_DCLK/TRACE_D2" label="SD_CLK"/>
+          <pin peripheral="ESDHC" signal="CMD" pin_num="37" pin_signal="PTE3/SPI1_SIN/UART1_RTS_b/SDHC0_CMD/TRACE_D1/I2C1_SCL" label="SD_CMD"/>
+        </pins>
+      </function>
+    </functions>
+  </pins>
+</tools>

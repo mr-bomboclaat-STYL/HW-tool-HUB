@@ -1,0 +1,1519 @@
+<?xml version="1.0" encoding= "UTF-8" ?>
+<configuration name="MF1M-BR00_MCXW727CxxxA" xsi:schemaLocation="http://mcuxpresso.nxp.com/XSD/mex_configuration_19 http://mcuxpresso.nxp.com/XSD/mex_configuration_19.xsd" uuid="9e663c72-0bbe-4d01-bcb6-2b08859c98a1" version="19" xmlns="http://mcuxpresso.nxp.com/XSD/mex_configuration_19" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <common>
+      <processor>MCXW727DxxxA</processor>
+      <package>MCXW727DMFTA</package>
+      <mcu_data>ksdk2_0</mcu_data>
+      <cores selected="cm33_core0">
+         <core name="Cortex-M33 (Core #0)" id="cm33_core0" description=""/>
+      </cores>
+      <description></description>
+   </common>
+   <preferences>
+      <validate_boot_init_only>true</validate_boot_init_only>
+      <generate_code_modified_registers_only>false</generate_code_modified_registers_only>
+      <custom_copyright>
+         <text>/*
+ * Copyright 2026 NXP
+ * All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+</text>
+         <enabled>true</enabled>
+      </custom_copyright>
+      <update_include_paths>true</update_include_paths>
+      <enable_parallel_routing>true</enable_parallel_routing>
+      <generate_registers_defines>false</generate_registers_defines>
+   </preferences>
+   <tools>
+      <pins name="Pins" version="17.0" enabled="true" update_project_code="true">
+         <generated_project_files>
+            <file path="board/pin_mux.c" update_enabled="true"/>
+            <file path="board/pin_mux.h" update_enabled="true"/>
+         </generated_project_files>
+         <pins_profile>
+            <processor_version>26.09.10</processor_version>
+            <pin_labels>
+               <pin_label pin_num="8" pin_signal="PTA0/WUU0_P0/CMP0_OUT/LPUART0_CTS_b/RF_GPO_11/TPM0_CH4/FLEXIO0_D0/SWD_DIO" label="PTA0" identifier="SWD_DIO"/>
+               <pin_label pin_num="9" pin_signal="PTA1/CMP1_OUT/LPUART0_RTS_b/RF_GPO_10/TPM0_CH5/FLEXIO0_D1/SWD_CLK" label="PTA1" identifier="SWD_CLK"/>
+               <pin_label pin_num="1" pin_signal="ADC0_B13/PTB3/WUU0_P14/LPSPI1_SOUT/LPUART1_RX/TPM1_CH3/FLEXIO0_D29" label="PTB3" identifier="UWB_SPI_MOSI"/>
+               <pin_label pin_num="2" pin_signal="PTB4/WUU0_P15/LPSPI1_PCS3/LPUART1_CTS_b/LPI2C1_SDA/I3C0_SDA/TRGMUX0_IN0/FLEXIO0_D30" label="PTB4" identifier="I2C1_SDA"/>
+               <pin_label pin_num="3" pin_signal="PTB5/LPSPI1_PCS2/LPUART1_RTS_b/LPI2C1_SCL/I3C0_SCL/TRGMUX0_OUT0/FLEXIO0_D31" label="PTB5" identifier="I2C1_SCL"/>
+               <pin_label pin_num="4" pin_signal="VDD_IO_ABC" label="VDD_IO_ABC" identifier="VDD_IO_ABC"/>
+               <pin_label pin_num="5" pin_signal="SWITCH_WAKEUP_B" label="SWITCH_WAKEUP_B" identifier="SWITCH_WAKEUP_B"/>
+               <pin_label pin_num="6" pin_signal="VDD_SWITCH" label="VDD_SWITCH" identifier="VDD_SWITCH"/>
+               <pin_label pin_num="7" pin_signal="VOUT_SWITCH" label="VOUT_SWITCH" identifier="VDD_SWITCH;VOUT_SWITCH"/>
+               <pin_label pin_num="10" pin_signal="ADC0_A10/CMP0_IN0/PTA4/WUU0_P2/RF_XTAL_OUT_ENABLE/RF_GPO_9/TPM0_CLKIN/TRACE_SWO/FLEXIO0_D4/BOOT_CONFIG" label="PTA4" identifier="SWO;BOOT_CFG"/>
+               <pin_label pin_num="11" pin_signal="ADC0_A12/PTA16/WUU0_P19/RF_NOT_ALLOWED/LPSPI0_PCS0/EWM0_OUT_b/LPI2C0_SCLS/TPM0_CH4/LPUART0_RX/RF_GPO_8/FLEXIO0_D5" label="PTA16" identifier="UART0_RX"/>
+               <pin_label pin_num="12" pin_signal="ADC0_A13/PTA17/WUU0_P3/RF_NOT_ALLOWED/LPSPI0_SIN/EWM0_IN/LPI2C0_SDAS/TPM0_CH5/LPUART0_TX/RF_GPO_7/RF_GPO_8/FLEXIO0_D6" label="PTA17" identifier="UART0_TX"/>
+               <pin_label pin_num="13" pin_signal="CMP1_IN1/PTA18/WUU0_P20/LPSPI0_SOUT/LPUART0_CTS_b/LPI2C0_SDA/TPM0_CH3/RF_GPO_0/LPUART0_RX" label="PTA18" identifier="UART0_CTS_b"/>
+               <pin_label pin_num="14" pin_signal="CMP1_IN0/PTA19/WUU0_P4/LPSPI0_SCK/LPUART0_RTS_b/LPI2C0_SCL/TPM0_CH2/RF_GPO_1" label="PTA19" identifier="UART0_RTS_b"/>
+               <pin_label pin_num="15" pin_signal="VDD_LDO_CORE" label="VDD_LDO_CORE" identifier="VDD_LDO_CORE"/>
+               <pin_label pin_num="16" pin_signal="VDD_CORE/VOUT_CORE" label="VDD_CORE/VOUT_CORE" identifier="VDD_CORE;VOUT_CORE"/>
+               <pin_label pin_num="17" pin_signal="ADC0_A14/CMP0_IN3/PTA20/LPSPI0_PCS2/LPUART0_TX/EWM0_IN/TPM0_CH1/RF_GPO_2/FLEXIO0_D7" label="PTA20" identifier="PTA20"/>
+               <pin_label pin_num="18" pin_signal="ADC0_A15/CMP0_IN2/PTA21/WUU0_P5/LPSPI0_PCS3/LPUART0_RX/EWM0_OUT_b/TPM0_CH0/RF_GPO_3/RF_GPO_7/FLEXIO0_D8/RF_GPO_10" label="PTA21" identifier="PTA21"/>
+               <pin_label pin_num="19" pin_signal="VSS_DCDC" label="VSS_DCDC" identifier="VSS_DCDC"/>
+               <pin_label pin_num="20" pin_signal="DCDC_LX" label="DCDC_LX" identifier="DCDC_LX"/>
+               <pin_label pin_num="21" pin_signal="VDD_IO_D/VDD_DCDC" label="VDD_IO_D/VDD_DCDC" identifier="VDD_IO_D;VDD_DCDC"/>
+               <pin_label pin_num="22" pin_signal="VOUT_SYS/VDD_SYS" label="VOUT_SYS/VDD_SYS" identifier="VOUT_SYS;VDD_SYS"/>
+               <pin_label pin_num="23" pin_signal="ADC0_A5/PTD0/RESET_b" label="PTD0" identifier="RESET_b"/>
+               <pin_label pin_num="24" pin_signal="ADC0_B5/PTD1/SPC0_LPREQ/NMI_b/RF_GPO_4/RF_GPO_7/LPTMR2_TRIG_OUT_b/RF_UART_RX" label="PTD1" identifier="MCU_INT"/>
+               <pin_label pin_num="25" pin_signal="ADC0_A6/PTD2/LPTMR0_ALT3/TAMPER0/RF_GPO_5/TPM2_CH0/LPTMR1_TRIG_OUT_b/RF_UART_TX" label="PTD2" identifier="PTD2"/>
+               <pin_label pin_num="26" pin_signal="ADC0_B6/PTD3/LPTMR1_ALT3/TAMPER1/RF_GPO_6/TPM2_CH1/TRGMUX0_IN2/LPTMR0_TRIG_OUT_b/RF_UART_CTS_b" label="PTD3" identifier="PTD3"/>
+               <pin_label pin_num="27" pin_signal="XTAL32K/PTD4/LPTMR0_ALT2/TAMPER2/RF_UART_RTS_b" label="PTD4" identifier="XTAL32K"/>
+               <pin_label pin_num="28" pin_signal="EXTAL32K/PTD5/LPTMR1_ALT2" label="PTD5" identifier="EXTAL32K"/>
+               <pin_label pin_num="29" pin_signal="VDD_ANA" label="VDD_ANA" identifier="VDD_ANA;VREFH"/>
+               <pin_label pin_num="30" pin_signal="VREFO" label="VREFO" identifier="VREF_OUT"/>
+               <pin_label pin_num="31" pin_signal="XTAL_OUT" label="XTAL_OUT" identifier="XTAL_OUT"/>
+               <pin_label pin_num="32" pin_signal="XTAL" label="XTAL" identifier="XTAL_RF"/>
+               <pin_label pin_num="33" pin_signal="EXTAL" label="EXTAL" identifier="EXTAL_RF"/>
+               <pin_label pin_num="34" pin_signal="VDD_RF" label="VDD_RF" identifier="VDD_RF"/>
+               <pin_label pin_num="35" pin_signal="ANT_2P4GHZ" label="ANT_2P4GHZ" identifier="ANT"/>
+               <pin_label pin_num="36" pin_signal="VPA_2P4GHZ" label="VPA_2P4GHZ" identifier="VPA_2P4GHZ"/>
+               <pin_label pin_num="37" pin_signal="PTC0/WUU0_P7/LPSPI1_PCS2/I3C0_SDA/TPM1_CH0/LPI2C1_SCL/FLEXIO0_D16/RF_UART_CTS_b" label="PTC0" identifier="PTC0"/>
+               <pin_label pin_num="38" pin_signal="PTC1/WUU0_P8/LPSPI1_PCS3/I3C0_SCL/TPM1_CH1/LPI2C1_SDA/FLEXIO0_D17/RF_UART_RTS_b" label="PTC1" identifier="PTC1"/>
+               <pin_label pin_num="39" pin_signal="PTC2/WUU0_P9/LPSPI1_SOUT/LPUART1_RX/LPI2C1_SCLS/TPM1_CH2/RF_UART_RX/I3C0_PUR/FLEXIO0_D18" label="PTC2" identifier="PTC2"/>
+               <pin_label pin_num="40" pin_signal="PTC3/LPSPI1_SCK/LPUART1_TX/LPI2C1_SDAS/TPM1_CH3/RF_UART_TX/FLEXIO0_D19" label="PTC3" identifier="PTC3"/>
+               <pin_label pin_num="41" pin_signal="VDD_CORE" label="VDD_CORE" identifier="VDD_CORE"/>
+               <pin_label pin_num="42" pin_signal="PTC4/WUU0_P10/LPSPI1_SIN/LPI2C1_SCL/TPM2_CH0/FLEXIO0_D20" label="PTC4" identifier="UWB_SPI_IRQ"/>
+               <pin_label pin_num="43" pin_signal="PTC5/WUU0_P22/LPSPI1_PCS0/LPI2C1_SDA/TPM1_CH4/TPM2_CH1/FLEXIO0_D21" label="PTC5" identifier="UWB_WAKEUP"/>
+               <pin_label pin_num="44" pin_signal="ADC0_A8/PTC6/WUU0_P11/LPSPI1_PCS1/TPM1_CH5/FLEXIO0_D22" label="PTC6" identifier="UWB_RSTN"/>
+               <pin_label pin_num="45" pin_signal="PTC7/WUU0_P12/RF_NOT_ALLOWED/TRGMUX0_IN3/TRGMUX0_OUT3/SFA0_CLK/TPM1_CLKIN/TPM2_CLKIN/CLKOUT/FLEXIO0_D23/NMI_b" label="PTC7" identifier="PTC7"/>
+               <pin_label pin_num="46" pin_signal="ADC0_B10/PTB0/WUU0_P13/LPSPI1_PCS0/TPM1_CH0/FLEXIO0_D26" label="PTB0" identifier="UWB_SPI_CS"/>
+               <pin_label pin_num="47" pin_signal="ADC0_B11/PTB1/LPSPI1_SIN/TPM1_CH1/FLEXIO0_D27" label="PTB1" identifier="UWB_SPI_MISO"/>
+               <pin_label pin_num="48" pin_signal="ADC0_B12/PTB2/LPSPI1_SCK/LPUART1_TX/TPM1_CH2/FLEXIO0_D28" label="PTB2" identifier="UWB_SPI_SCK"/>
+            </pin_labels>
+            <external_user_signals>
+               <properties/>
+            </external_user_signals>
+         </pins_profile>
+         <functions_list>
+            <function name="BOARD_InitPins">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>false</callFromInitBoot>
+                  <coreID>cm33_core0</coreID>
+                  <enableClock>true</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="Peripheral" resourceId="SWD" description="Peripheral SWD signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="RTC" description="Peripheral RTC signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="SCG0" description="Peripheral SCG0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="RADIO" description="Peripheral RADIO signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="CMC0" description="Peripheral CMC0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="SUPPLY" description="Peripheral SUPPLY signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="LPCMP1" description="Peripheral LPCMP1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="LPCMP0" description="Peripheral LPCMP0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="VREF0" description="Peripheral VREF0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="LPSPI1" description="Peripheral LPSPI1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="TPIU" description="Peripheral TPIU signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="LPI2C1" description="Peripheral LPI2C1 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="LPUART0" description="Peripheral LPUART0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="WUU0" description="Peripheral WUU0 signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="Peripheral" resourceId="n/a" description="Peripheral n/a signals are routed in the Pins Tool, but the peripheral is not initialized in the Peripherals Tool." problem_level="1" source="Pins:BOARD_InitPins">
+                     <feature name="initialized" evaluation="equal">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.port" description="Pins initialization requires the PORT Driver in the project." problem_level="2" source="Pins:BOARD_InitPins">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+                  <pin peripheral="SWD" signal="DIO" pin_num="8" pin_signal="PTA0/WUU0_P0/CMP0_OUT/LPUART0_CTS_b/RF_GPO_11/TPM0_CH4/FLEXIO0_D0/SWD_DIO"/>
+                  <pin peripheral="SWD" signal="CLK" pin_num="9" pin_signal="PTA1/CMP1_OUT/LPUART0_RTS_b/RF_GPO_10/TPM0_CH5/FLEXIO0_D1/SWD_CLK"/>
+                  <pin peripheral="RTC" signal="EXTAL32" pin_num="28" pin_signal="EXTAL32K/PTD5/LPTMR1_ALT2"/>
+                  <pin peripheral="RTC" signal="XTAL32" pin_num="27" pin_signal="XTAL32K/PTD4/LPTMR0_ALT2/TAMPER2/RF_UART_RTS_b"/>
+                  <pin peripheral="SCG0" signal="XTAL_OUT" pin_num="31" pin_signal="XTAL_OUT"/>
+                  <pin peripheral="SCG0" signal="XTAL" pin_num="32" pin_signal="XTAL"/>
+                  <pin peripheral="SCG0" signal="EXTAL" pin_num="33" pin_signal="EXTAL"/>
+                  <pin peripheral="RADIO" signal="ANT" pin_num="35" pin_signal="ANT_2P4GHZ"/>
+                  <pin peripheral="CMC0" signal="RESET_b" pin_num="23" pin_signal="ADC0_A5/PTD0/RESET_b"/>
+                  <pin peripheral="GPIOA" signal="GPIO, 20" pin_num="17" pin_signal="ADC0_A14/CMP0_IN3/PTA20/LPSPI0_PCS2/LPUART0_TX/EWM0_IN/TPM0_CH1/RF_GPO_2/FLEXIO0_D7"/>
+                  <pin peripheral="GPIOA" signal="GPIO, 21" pin_num="18" pin_signal="ADC0_A15/CMP0_IN2/PTA21/WUU0_P5/LPSPI0_PCS3/LPUART0_RX/EWM0_OUT_b/TPM0_CH0/RF_GPO_3/RF_GPO_7/FLEXIO0_D8/RF_GPO_10"/>
+                  <pin peripheral="GPIOC" signal="GPIO, 0" pin_num="37" pin_signal="PTC0/WUU0_P7/LPSPI1_PCS2/I3C0_SDA/TPM1_CH0/LPI2C1_SCL/FLEXIO0_D16/RF_UART_CTS_b"/>
+                  <pin peripheral="GPIOC" signal="GPIO, 1" pin_num="38" pin_signal="PTC1/WUU0_P8/LPSPI1_PCS3/I3C0_SCL/TPM1_CH1/LPI2C1_SDA/FLEXIO0_D17/RF_UART_RTS_b"/>
+                  <pin peripheral="GPIOD" signal="GPIO, 2" pin_num="25" pin_signal="ADC0_A6/PTD2/LPTMR0_ALT3/TAMPER0/RF_GPO_5/TPM2_CH0/LPTMR1_TRIG_OUT_b/RF_UART_TX"/>
+                  <pin peripheral="GPIOD" signal="GPIO, 3" pin_num="26" pin_signal="ADC0_B6/PTD3/LPTMR1_ALT3/TAMPER1/RF_GPO_6/TPM2_CH1/TRGMUX0_IN2/LPTMR0_TRIG_OUT_b/RF_UART_CTS_b"/>
+                  <pin peripheral="SUPPLY" signal="VPA_2G4" pin_num="36" pin_signal="VPA_2P4GHZ"/>
+                  <pin peripheral="SUPPLY" signal="DCDC_LX" pin_num="20" pin_signal="DCDC_LX"/>
+                  <pin peripheral="SUPPLY" signal="VDD_LDO_CORE" pin_num="15" pin_signal="VDD_LDO_CORE"/>
+                  <pin peripheral="SUPPLY" signal="VDD_SYS" pin_num="22" pin_signal="VOUT_SYS/VDD_SYS">
+                     <pin_features>
+                        <pin_feature name="identifier" value="VDD_SYS"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="SUPPLY" signal="VOUT_SYS" pin_num="22" pin_signal="VOUT_SYS/VDD_SYS">
+                     <pin_features>
+                        <pin_feature name="identifier" value="VOUT_SYS"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="SUPPLY" signal="VDD_CORE" pin_num="41" pin_signal="VDD_CORE">
+                     <pin_features>
+                        <pin_feature name="identifier" value=""/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="SUPPLY" signal="VDD_ANA" pin_num="29" pin_signal="VDD_ANA">
+                     <pin_features>
+                        <pin_feature name="identifier" value="VDD_ANA"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="SUPPLY" signal="VDD_RF" pin_num="34" pin_signal="VDD_RF"/>
+                  <pin peripheral="SUPPLY" signal="VDD_SWITCH" pin_num="6" pin_signal="VDD_SWITCH"/>
+                  <pin peripheral="SUPPLY" signal="VOUT_SWITCH" pin_num="7" pin_signal="VOUT_SWITCH">
+                     <pin_features>
+                        <pin_feature name="identifier" value="VOUT_SWITCH"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="SUPPLY" signal="VSS_DCDC" pin_num="19" pin_signal="VSS_DCDC"/>
+                  <pin peripheral="SUPPLY" signal="VDD_IO_D" pin_num="21" pin_signal="VDD_IO_D/VDD_DCDC">
+                     <pin_features>
+                        <pin_feature name="identifier" value="VDD_IO_D"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="SUPPLY" signal="VDD_DCDC" pin_num="21" pin_signal="VDD_IO_D/VDD_DCDC">
+                     <pin_features>
+                        <pin_feature name="identifier" value="VDD_DCDC"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="SUPPLY" signal="VDD_IO_ABC" pin_num="4" pin_signal="VDD_IO_ABC"/>
+                  <pin peripheral="LPCMP1" signal="DAC_8bit_VREFH1" pin_num="4" pin_signal="VDD_IO_ABC">
+                     <pin_features>
+                        <pin_feature name="identifier" value=""/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPCMP0" signal="DAC_8bit_VREFH1" pin_num="4" pin_signal="VDD_IO_ABC">
+                     <pin_features>
+                        <pin_feature name="identifier" value=""/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="SUPPLY" signal="VOUT_CORE" pin_num="16" pin_signal="VDD_CORE/VOUT_CORE">
+                     <pin_features>
+                        <pin_feature name="identifier" value="VOUT_CORE"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="SUPPLY" signal="VDD_CORE" pin_num="16" pin_signal="VDD_CORE/VOUT_CORE">
+                     <pin_features>
+                        <pin_feature name="identifier" value="VDD_CORE"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="VREF0" signal="OUT" pin_num="30" pin_signal="VREFO"/>
+                  <pin peripheral="LPCMP1" signal="DAC_8bit_VREFH2" pin_num="30" pin_signal="VREFO">
+                     <pin_features>
+                        <pin_feature name="identifier" value=""/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPCMP0" signal="DAC_8bit_VREFH2" pin_num="30" pin_signal="VREFO">
+                     <pin_features>
+                        <pin_feature name="identifier" value=""/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPSPI1" signal="OUT" pin_num="1" pin_signal="ADC0_B13/PTB3/WUU0_P14/LPSPI1_SOUT/LPUART1_RX/TPM1_CH3/FLEXIO0_D29">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="GPIOC" signal="GPIO, 4" pin_num="42" pin_signal="PTC4/WUU0_P10/LPSPI1_SIN/LPI2C1_SCL/TPM2_CH0/FLEXIO0_D20"/>
+                  <pin peripheral="GPIOC" signal="GPIO, 5" pin_num="43" pin_signal="PTC5/WUU0_P22/LPSPI1_PCS0/LPI2C1_SDA/TPM1_CH4/TPM2_CH1/FLEXIO0_D21"/>
+                  <pin peripheral="GPIOC" signal="GPIO, 6" pin_num="44" pin_signal="ADC0_A8/PTC6/WUU0_P11/LPSPI1_PCS1/TPM1_CH5/FLEXIO0_D22"/>
+                  <pin peripheral="LPSPI1" signal="PCS0" pin_num="46" pin_signal="ADC0_B10/PTB0/WUU0_P13/LPSPI1_PCS0/TPM1_CH0/FLEXIO0_D26">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPSPI1" signal="IN" pin_num="47" pin_signal="ADC0_B11/PTB1/LPSPI1_SIN/TPM1_CH1/FLEXIO0_D27">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPSPI1" signal="SCK" pin_num="48" pin_signal="ADC0_B12/PTB2/LPSPI1_SCK/LPUART1_TX/TPM1_CH2/FLEXIO0_D28">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="TPIU" signal="SWO" pin_num="10" pin_signal="ADC0_A10/CMP0_IN0/PTA4/WUU0_P2/RF_XTAL_OUT_ENABLE/RF_GPO_9/TPM0_CLKIN/TRACE_SWO/FLEXIO0_D4/BOOT_CONFIG"/>
+                  <pin peripheral="LPI2C1" signal="SDA" pin_num="2" pin_signal="PTB4/WUU0_P15/LPSPI1_PCS3/LPUART1_CTS_b/LPI2C1_SDA/I3C0_SDA/TRGMUX0_IN0/FLEXIO0_D30">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPI2C1" signal="SCL" pin_num="3" pin_signal="PTB5/LPSPI1_PCS2/LPUART1_RTS_b/LPI2C1_SCL/I3C0_SCL/TRGMUX0_OUT0/FLEXIO0_D31"/>
+                  <pin peripheral="LPUART0" signal="RX" pin_num="11" pin_signal="ADC0_A12/PTA16/WUU0_P19/RF_NOT_ALLOWED/LPSPI0_PCS0/EWM0_OUT_b/LPI2C0_SCLS/TPM0_CH4/LPUART0_RX/RF_GPO_8/FLEXIO0_D5"/>
+                  <pin peripheral="LPUART0" signal="TX" pin_num="12" pin_signal="ADC0_A13/PTA17/WUU0_P3/RF_NOT_ALLOWED/LPSPI0_SIN/EWM0_IN/LPI2C0_SDAS/TPM0_CH5/LPUART0_TX/RF_GPO_7/RF_GPO_8/FLEXIO0_D6"/>
+                  <pin peripheral="LPUART0" signal="CTS" pin_num="13" pin_signal="CMP1_IN1/PTA18/WUU0_P20/LPSPI0_SOUT/LPUART0_CTS_b/LPI2C0_SDA/TPM0_CH3/RF_GPO_0/LPUART0_RX">
+                     <pin_features>
+                        <pin_feature name="identifier" value=""/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPUART0" signal="RTS" pin_num="14" pin_signal="CMP1_IN0/PTA19/WUU0_P4/LPSPI0_SCK/LPUART0_RTS_b/LPI2C0_SCL/TPM0_CH2/RF_GPO_1"/>
+                  <pin peripheral="WUU0" signal="NMI" pin_num="24" pin_signal="ADC0_B5/PTD1/SPC0_LPREQ/NMI_b/RF_GPO_4/RF_GPO_7/LPTMR2_TRIG_OUT_b/RF_UART_RX">
+                     <pin_features>
+                        <pin_feature name="identifier" value=""/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="n/a" signal="disabled" pin_num="45" pin_signal="PTC7/WUU0_P12/RF_NOT_ALLOWED/TRGMUX0_IN3/TRGMUX0_OUT3/SFA0_CLK/TPM1_CLKIN/TPM2_CLKIN/CLKOUT/FLEXIO0_D23/NMI_b"/>
+                  <pin peripheral="n/a" signal="disabled" pin_num="40" pin_signal="PTC3/LPSPI1_SCK/LPUART1_TX/LPI2C1_SDAS/TPM1_CH3/RF_UART_TX/FLEXIO0_D19"/>
+                  <pin peripheral="n/a" signal="disabled" pin_num="39" pin_signal="PTC2/WUU0_P9/LPSPI1_SOUT/LPUART1_RX/LPI2C1_SCLS/TPM1_CH2/RF_UART_RX/I3C0_PUR/FLEXIO0_D18"/>
+               </pins>
+            </function>
+         </functions_list>
+      </pins>
+      <clocks name="Clocks" version="20.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <clocks_profile>
+            <processor_version>26.09.10</processor_version>
+         </clocks_profile>
+         <clock_configurations>
+            <clock_configuration name="BOARD_BootClockRUN" id_prefix="" prefix_user_defined="false">
+               <description></description>
+               <options/>
+               <dependencies>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Clocks initialization requires the COMMON Driver in the project." problem_level="2" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.ccm32k" description="Clocks initialization requires the CCM32K Driver in the project." problem_level="2" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="enabled" evaluation="equal" configuration="cm33_core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <clock_sources/>
+               <clock_outputs>
+                  <clock_output id="BUS_CLK.outFreq" value="32 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CPU_CLK.outFreq" value="32 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FIRC_CLK.outFreq" value="96 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FRO16K_CLK.outFreq" value="16 kHz" locked="false" accuracy=""/>
+                  <clock_output id="RADIO_FRO192M_CLK.outFreq" value="32 MHz" locked="false" accuracy=""/>
+                  <clock_output id="RADIO_FRO192M_FRODIV_CLK.outFreq" value="16 MHz" locked="false" accuracy=""/>
+                  <clock_output id="ROSC_CLK.outFreq" value="32.768 kHz" locked="false" accuracy=""/>
+                  <clock_output id="SCGCLKOUT_CLK.outFreq" value="16 MHz" locked="false" accuracy=""/>
+                  <clock_output id="SLOW_CLK.outFreq" value="16 MHz" locked="false" accuracy=""/>
+                  <clock_output id="System_clock.outFreq" value="32 MHz" locked="false" accuracy=""/>
+               </clock_outputs>
+               <clock_settings/>
+               <called_from_default_init>true</called_from_default_init>
+            </clock_configuration>
+         </clock_configurations>
+      </clocks>
+      <dcdx name="DCDx" version="4.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <dcdx_profile>
+            <processor_version>N/A</processor_version>
+         </dcdx_profile>
+         <dcdx_configurations/>
+      </dcdx>
+      <periphs name="Peripherals" version="15.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <peripherals_profile>
+            <processor_version>26.09.10</processor_version>
+         </peripherals_profile>
+         <functional_groups>
+            <functional_group name="BOARD_InitPeripherals" uuid="60b0fb03-009b-46d4-8600-713348af0ac6" called_from_default_init="true" id_prefix="" core="cm33_core0">
+               <description></description>
+               <options/>
+               <dependencies/>
+               <instances>
+                  <instance name="NVIC" uuid="9edcc219-d04c-485c-bcd2-10a8d01bbc87" type="nvic" type_id="nvic" mode="general" peripheral="NVIC" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="nvic">
+                        <array name="interrupt_table"/>
+                        <array name="interrupts"/>
+                     </config_set>
+                  </instance>
+               </instances>
+            </functional_group>
+         </functional_groups>
+         <components>
+            <component name="system" uuid="56fe671f-e7f4-4403-abfd-44cc4377f88f" type_id="system">
+               <config_set_global name="global_system_definitions">
+                  <setting name="user_definitions" value=""/>
+                  <setting name="user_includes" value=""/>
+                  <setting name="global_init" value=""/>
+               </config_set_global>
+            </component>
+            <component name="uart_cmsis_common" uuid="5f82a28e-902e-407b-8639-7fee9e611a6c" type_id="uart_cmsis_common">
+               <config_set_global name="global_USART_CMSIS_common" quick_selection="default"/>
+            </component>
+            <component name="msg" uuid="3c065476-a40f-49f5-a6bc-157249539822" type_id="msg">
+               <config_set_global name="global_messages"/>
+            </component>
+            <component name="gpio_adapter_common" uuid="6612fd10-5e28-4fe7-ab9a-63ca698a5918" type_id="gpio_adapter_common">
+               <config_set_global name="global_gpio_adapter_common" quick_selection="default"/>
+            </component>
+            <component name="generic_uart" uuid="185be7ca-b797-4f9e-b07d-ee0bdefeb45c" type_id="generic_uart">
+               <config_set_global name="global_uart"/>
+            </component>
+            <component name="generic_enet" uuid="12d7e1ff-350a-4736-8f06-c6f36980f173" type_id="generic_enet">
+               <config_set_global name="global_enet"/>
+            </component>
+            <component name="generic_can" uuid="0f20d67f-32ee-4814-8331-5ebde8b28e0a" type_id="generic_can">
+               <config_set_global name="global_can"/>
+            </component>
+         </components>
+      </periphs>
+      <tee name="TEE" version="9.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <tee_profile>
+            <processor_version>0.0.0</processor_version>
+            <tool_options>
+               <option id="_output_type_" value="c_code"/>
+               <option id="_unaffected_strategy_" value="to_after_reset"/>
+               <option id="_legacy_source_names_" value="no"/>
+            </tool_options>
+         </tee_profile>
+         <functional_group name="BOARD_InitTEE" called_from_default_init="true" id_prefix="" prefix_user_defined="true">
+            <description></description>
+            <options/>
+            <trdc>
+               <interrupts>
+                  <security>
+                     <interrupt id="adc0" secure="Secure"/>
+                     <interrupt id="can0" secure="Secure"/>
+                     <interrupt id="can1" secure="Secure"/>
+                     <interrupt id="cmc0" secure="Secure"/>
+                     <interrupt id="cti" secure="Secure"/>
+                     <interrupt id="dma0_ch0" secure="Secure"/>
+                     <interrupt id="dma0_ch1" secure="Secure"/>
+                     <interrupt id="dma0_ch10" secure="Secure"/>
+                     <interrupt id="dma0_ch11" secure="Secure"/>
+                     <interrupt id="dma0_ch12" secure="Secure"/>
+                     <interrupt id="dma0_ch13" secure="Secure"/>
+                     <interrupt id="dma0_ch14" secure="Secure"/>
+                     <interrupt id="dma0_ch15" secure="Secure"/>
+                     <interrupt id="dma0_ch2" secure="Secure"/>
+                     <interrupt id="dma0_ch3" secure="Secure"/>
+                     <interrupt id="dma0_ch4" secure="Secure"/>
+                     <interrupt id="dma0_ch5" secure="Secure"/>
+                     <interrupt id="dma0_ch6" secure="Secure"/>
+                     <interrupt id="dma0_ch7" secure="Secure"/>
+                     <interrupt id="dma0_ch8" secure="Secure"/>
+                     <interrupt id="dma0_ch9" secure="Secure"/>
+                     <interrupt id="dsb" secure="Secure"/>
+                     <interrupt id="dsp" secure="Secure"/>
+                     <interrupt id="ele_cmd" secure="Secure"/>
+                     <interrupt id="ele_nonsecure" secure="Secure"/>
+                     <interrupt id="ele_secure" secure="Secure"/>
+                     <interrupt id="ewm0" secure="Secure"/>
+                     <interrupt id="flexio0" secure="Secure"/>
+                     <interrupt id="fmu0" secure="Secure"/>
+                     <interrupt id="gpioa_int0" secure="Secure"/>
+                     <interrupt id="gpioa_int1" secure="Secure"/>
+                     <interrupt id="gpiob_int0" secure="Secure"/>
+                     <interrupt id="gpiob_int1" secure="Secure"/>
+                     <interrupt id="gpioc_int0" secure="Secure"/>
+                     <interrupt id="gpioc_int1" secure="Secure"/>
+                     <interrupt id="gpiod_int0" secure="Secure"/>
+                     <interrupt id="gpiod_int1" secure="Secure"/>
+                     <interrupt id="i3c0" secure="Secure"/>
+                     <interrupt id="lpcmp0" secure="Secure"/>
+                     <interrupt id="lpcmp1" secure="Secure"/>
+                     <interrupt id="lpi2c0" secure="Secure"/>
+                     <interrupt id="lpi2c1" secure="Secure"/>
+                     <interrupt id="lpit0" secure="Secure"/>
+                     <interrupt id="lpspi0" secure="Secure"/>
+                     <interrupt id="lpspi1" secure="Secure"/>
+                     <interrupt id="lptmr0" secure="Secure"/>
+                     <interrupt id="lptmr1" secure="Secure"/>
+                     <interrupt id="lpuart0" secure="Secure"/>
+                     <interrupt id="lpuart1" secure="Secure"/>
+                     <interrupt id="mcm0" secure="Secure"/>
+                     <interrupt id="mscm0" secure="Secure"/>
+                     <interrupt id="porta_eft" secure="Secure"/>
+                     <interrupt id="portb_eft" secure="Secure"/>
+                     <interrupt id="portc_eft" secure="Secure"/>
+                     <interrupt id="portd_eft" secure="Secure"/>
+                     <interrupt id="rf_802" secure="Secure"/>
+                     <interrupt id="rf_bric" secure="Secure"/>
+                     <interrupt id="rf_fmu" secure="Secure"/>
+                     <interrupt id="rf_generic" secure="Secure"/>
+                     <interrupt id="rf_imu0" secure="Secure"/>
+                     <interrupt id="rf_imu1" secure="Secure"/>
+                     <interrupt id="rf_lant_sw" secure="Secure"/>
+                     <interrupt id="rf_nbu" secure="Secure"/>
+                     <interrupt id="rf_wor" secure="Secure"/>
+                     <interrupt id="rfmc" secure="Secure"/>
+                     <interrupt id="rtc_alarm" secure="Secure"/>
+                     <interrupt id="rtc_seconds" secure="Secure"/>
+                     <interrupt id="scg0" secure="Secure"/>
+                     <interrupt id="sfa0" secure="Secure"/>
+                     <interrupt id="spc0" secure="Secure"/>
+                     <interrupt id="tpm0" secure="Secure"/>
+                     <interrupt id="tpm1" secure="Secure"/>
+                     <interrupt id="trdc0" secure="Secure"/>
+                     <interrupt id="vbat" secure="Secure"/>
+                     <interrupt id="wdog0" secure="Secure"/>
+                     <interrupt id="wdog1" secure="Secure"/>
+                     <interrupt id="wuu0" secure="Secure"/>
+                  </security>
+               </interrupts>
+               <ports>
+                  <port id="GPIOA">
+                     <pin_security id="0" security="s_priv"/>
+                     <pin_security id="1" security="s_priv"/>
+                     <pin_security id="16" security="s_priv"/>
+                     <pin_security id="17" security="s_priv"/>
+                     <pin_security id="18" security="s_priv"/>
+                     <pin_security id="19" security="s_priv"/>
+                     <pin_security id="20" security="s_priv"/>
+                     <pin_security id="21" security="s_priv"/>
+                     <pin_security id="4" security="s_priv"/>
+                     <pin_interrupt_security id="0" security="s_priv"/>
+                     <pin_interrupt_security id="1" security="s_priv"/>
+                  </port>
+                  <port id="GPIOB">
+                     <pin_security id="0" security="s_priv"/>
+                     <pin_security id="1" security="s_priv"/>
+                     <pin_security id="2" security="s_priv"/>
+                     <pin_security id="3" security="s_priv"/>
+                     <pin_security id="4" security="s_priv"/>
+                     <pin_security id="5" security="s_priv"/>
+                     <pin_interrupt_security id="0" security="s_priv"/>
+                     <pin_interrupt_security id="1" security="s_priv"/>
+                  </port>
+                  <port id="GPIOC">
+                     <pin_security id="0" security="s_priv"/>
+                     <pin_security id="1" security="s_priv"/>
+                     <pin_security id="2" security="s_priv"/>
+                     <pin_security id="3" security="s_priv"/>
+                     <pin_security id="4" security="s_priv"/>
+                     <pin_security id="5" security="s_priv"/>
+                     <pin_security id="6" security="s_priv"/>
+                     <pin_security id="7" security="s_priv"/>
+                     <pin_interrupt_security id="0" security="s_priv"/>
+                     <pin_interrupt_security id="1" security="s_priv"/>
+                  </port>
+                  <port id="GPIOD">
+                     <pin_security id="0" security="s_priv"/>
+                     <pin_security id="1" security="s_priv"/>
+                     <pin_security id="2" security="s_priv"/>
+                     <pin_security id="3" security="s_priv"/>
+                     <pin_security id="4" security="s_priv"/>
+                     <pin_security id="5" security="s_priv"/>
+                     <pin_interrupt_security id="0" security="s_priv"/>
+                     <pin_interrupt_security id="1" security="s_priv"/>
+                  </port>
+               </ports>
+               <crossbar_switch>
+                  <masters>
+                     <master id="0" arbitrates_length="0"/>
+                     <master id="1" arbitrates_length="0"/>
+                     <master id="2" arbitrates_length="0"/>
+                     <master id="3" arbitrates_length="0"/>
+                     <master id="4" arbitrates_length="0"/>
+                     <master id="5" arbitrates_length="0"/>
+                     <master id="6" arbitrates_length="0"/>
+                  </masters>
+                  <slaves>
+                     <slave id="0" park="0" parking_control="0" arbitration_mode="0" halt_low_priority="0" read_only="0"/>
+                     <slave id="1" park="0" parking_control="0" arbitration_mode="0" halt_low_priority="0" read_only="0"/>
+                     <slave id="2" park="0" parking_control="0" arbitration_mode="0" halt_low_priority="0" read_only="0"/>
+                     <slave id="3" park="0" parking_control="0" arbitration_mode="0" halt_low_priority="0" read_only="0"/>
+                     <slave id="4" park="0" parking_control="0" arbitration_mode="0" halt_low_priority="0" read_only="0"/>
+                     <slave id="5" park="0" parking_control="0" arbitration_mode="0" halt_low_priority="0" read_only="0"/>
+                     <slave id="6" park="0" parking_control="0" arbitration_mode="0" halt_low_priority="0" read_only="0"/>
+                     <slave id="7" park="0" parking_control="0" arbitration_mode="0" halt_low_priority="0" read_only="0"/>
+                  </slaves>
+                  <priorities>
+                     <slave_priority id="0">
+                        <master_priority id="0" value="0"/>
+                        <master_priority id="1" value="1"/>
+                        <master_priority id="2" value="2"/>
+                        <master_priority id="3" value="3"/>
+                        <master_priority id="4" value="4"/>
+                        <master_priority id="5" value="5"/>
+                        <master_priority id="6" value="6"/>
+                     </slave_priority>
+                     <slave_priority id="1">
+                        <master_priority id="0" value="0"/>
+                        <master_priority id="1" value="1"/>
+                        <master_priority id="2" value="2"/>
+                        <master_priority id="3" value="3"/>
+                        <master_priority id="4" value="4"/>
+                        <master_priority id="5" value="5"/>
+                        <master_priority id="6" value="6"/>
+                     </slave_priority>
+                     <slave_priority id="2">
+                        <master_priority id="0" value="0"/>
+                        <master_priority id="1" value="1"/>
+                        <master_priority id="2" value="2"/>
+                        <master_priority id="3" value="3"/>
+                        <master_priority id="4" value="4"/>
+                        <master_priority id="5" value="5"/>
+                        <master_priority id="6" value="6"/>
+                     </slave_priority>
+                     <slave_priority id="3">
+                        <master_priority id="0" value="0"/>
+                        <master_priority id="1" value="1"/>
+                        <master_priority id="2" value="2"/>
+                        <master_priority id="3" value="3"/>
+                        <master_priority id="4" value="4"/>
+                        <master_priority id="5" value="5"/>
+                        <master_priority id="6" value="6"/>
+                     </slave_priority>
+                     <slave_priority id="4">
+                        <master_priority id="0" value="0"/>
+                        <master_priority id="1" value="1"/>
+                        <master_priority id="2" value="2"/>
+                        <master_priority id="3" value="3"/>
+                        <master_priority id="4" value="4"/>
+                        <master_priority id="5" value="5"/>
+                        <master_priority id="6" value="6"/>
+                     </slave_priority>
+                     <slave_priority id="5">
+                        <master_priority id="0" value="0"/>
+                        <master_priority id="1" value="1"/>
+                        <master_priority id="2" value="2"/>
+                        <master_priority id="3" value="3"/>
+                        <master_priority id="4" value="4"/>
+                        <master_priority id="5" value="5"/>
+                        <master_priority id="6" value="6"/>
+                     </slave_priority>
+                     <slave_priority id="6">
+                        <master_priority id="0" value="0"/>
+                        <master_priority id="1" value="1"/>
+                        <master_priority id="2" value="2"/>
+                        <master_priority id="3" value="3"/>
+                        <master_priority id="4" value="4"/>
+                        <master_priority id="5" value="5"/>
+                        <master_priority id="6" value="6"/>
+                     </slave_priority>
+                     <slave_priority id="7">
+                        <master_priority id="0" value="0"/>
+                        <master_priority id="1" value="1"/>
+                        <master_priority id="2" value="2"/>
+                        <master_priority id="3" value="3"/>
+                        <master_priority id="4" value="4"/>
+                        <master_priority id="5" value="5"/>
+                        <master_priority id="6" value="6"/>
+                     </slave_priority>
+                  </priorities>
+               </crossbar_switch>
+               <masters>
+                  <master id="CM33">
+                     <domain_assignment enabled="true" locked="false" domain_id="0" domain_input="mda"/>
+                  </master>
+                  <master id="DMA0">
+                     <domain_assignment secure="ns" privileged="user" enabled="false" locked="false" domain_id="0" domain_bypass="false"/>
+                  </master>
+                  <master id="DSB">
+                     <domain_assignment secure="ns" privileged="user" enabled="false" locked="false" domain_id="0" domain_bypass="false"/>
+                  </master>
+                  <master id="NBU">
+                     <domain_assignment secure="ns" privileged="user" enabled="false" locked="false" domain_id="0" domain_bypass="false"/>
+                  </master>
+                  <master id="LCE">
+                     <domain_assignment secure="ns" privileged="user" enabled="false" locked="false" domain_id="0" domain_bypass="false"/>
+                  </master>
+               </masters>
+               <mbcs>
+                  <mbc checker_id="MBC0" using_global_templates="true">
+                     <slaves>
+                        <slave id="FLASH">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="2097152"/>
+                        </slave>
+                        <slave id="IFR0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="32768"/>
+                        </slave>
+                        <slave id="IFR1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="8192"/>
+                        </slave>
+                        <slave id="ROM_BOOT">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="98304"/>
+                        </slave>
+                     </slaves>
+                  </mbc>
+                  <mbc checker_id="MBC1" using_global_templates="true">
+                     <slaves>
+                        <slave id="TCM_CODE">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="32768"/>
+                        </slave>
+                        <slave id="STCM0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="16384"/>
+                        </slave>
+                        <slave id="STCM1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="16384"/>
+                        </slave>
+                        <slave id="STCM2">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="32768"/>
+                        </slave>
+                        <slave id="STCM3">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="32768"/>
+                        </slave>
+                        <slave id="STCM4">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="32768"/>
+                        </slave>
+                        <slave id="STCM5">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="32768"/>
+                        </slave>
+                        <slave id="STCM6">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="32768"/>
+                        </slave>
+                        <slave id="STCM7">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="32768"/>
+                        </slave>
+                        <slave id="STCM8">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <base_region start="0" size="8192"/>
+                        </slave>
+                     </slaves>
+                  </mbc>
+                  <mbc checker_id="MBC2" using_global_templates="true">
+                     <slaves>
+                        <slave id="AXBS0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="CMC0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="EWM0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="MSCM">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="SMSCM">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="SPC0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="SYSPM">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="TRGMUX0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="WUU0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="WDOG0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="WDOG1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="SFA0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="SCG0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="CCM32K">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="FMU0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="REGFILE0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="REGFILE1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="CRC0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="ELEMUA">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="VBAT0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="RTC">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="LPTMR0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="LPTMR1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="LPIT0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="TPM0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="TPM1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="LPI2C0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="LPI2C1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="I3C0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="LPSPI0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="LPSPI1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="LPUART0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="LPUART1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="FLEXIO0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="SEMA42">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="PORTA">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="PORTB">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="PORTC">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="PORTD">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="GPIOD">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="ADC0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="LPCMP0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="LPCMP1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="VREF0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_MP">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH2">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH3">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH4">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH5">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH6">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH7">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH8">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH9">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH10">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH11">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH12">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH13">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH14">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DMA0_CH15">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="MRCC0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="NPX0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="TRDC0_MGR">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="TRDC0_MBC0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="TRDC0_MBC1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="TRDC0_MBC2">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="TRDC0_MRC0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="CAN0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="RFMC">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DSB0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="CAN1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DSP0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="DBGMB">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="GPIOA">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="GPIOB">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="GPIOC">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="RF_ZIGBEELL">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="RF_GENLL">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="RF_GENLLREMAP0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="RF_GENLLREMAP1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="RF_GENLLREMAP2">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="RF_CTRL">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="RF_XCVR">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="RF_PACKET_RAM_0">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                        <slave id="RF_PACKET_RAM_1">
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                           <domain security="ns" template="NO_ACCESS"/>
+                        </slave>
+                     </slaves>
+                  </mbc>
+               </mbcs>
+               <mrcs>
+                  <mrc checker_id="MRC0" using_global_templates="true">
+                     <domains>
+                        <domain>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="0"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="1"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="2"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="3"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="4"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="5"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="6"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="7"/>
+                        </domain>
+                        <domain>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="0"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="1"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="2"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="3"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="4"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="5"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="6"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="7"/>
+                        </domain>
+                        <domain>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="0"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="1"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="2"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="3"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="4"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="5"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="6"/>
+                           <region start="1216348160" size="2097152" security="ns" template="NO_ACCESS" enabled="false" index="7"/>
+                        </domain>
+                     </domains>
+                  </mrc>
+               </mrcs>
+            </trdc>
+            <saus>
+               <sau enabled="false" all_non_secure="false" generate_code_for_disabled_regions="false" core="all">
+                  <region start="0" size="32" security="ns" enabled="false" index="0"/>
+                  <region start="0" size="32" security="ns" enabled="false" index="1"/>
+                  <region start="0" size="32" security="ns" enabled="false" index="2"/>
+                  <region start="0" size="32" security="ns" enabled="false" index="3"/>
+                  <region start="0" size="32" security="ns" enabled="false" index="4"/>
+                  <region start="0" size="32" security="ns" enabled="false" index="5"/>
+                  <region start="0" size="32" security="ns" enabled="false" index="6"/>
+                  <region start="0" size="32" security="ns" enabled="false" index="7"/>
+               </sau>
+            </saus>
+            <global_options>
+               <option id="_crossbar_switch_" value="no"/>
+               <option id="TDRC_FLW_CTL_V" value="no"/>
+               <option id="TDRC_FLW_CTL_LK" value="no"/>
+               <option id="TRDC_FLW_ABASE" value="0x0000_0000"/>
+               <option id="TRDC_FLW_BCNT" value="0x0000_0000"/>
+               <option id="TRDC_CR_GVLDM" value="yes"/>
+               <option id="TRDC_CR_GVLDB" value="yes"/>
+               <option id="TRDC_CR_GVLDR" value="yes"/>
+               <option id="TRDC_IDAU_CR_VLD" value="yes"/>
+               <option id="TRDC_IDAU_CR_LKSAU" value="no"/>
+               <option id="TRDC_IDAU_CR_LKNSMPU" value="no"/>
+               <option id="TRDC_IDAU_CR_LKSMPU" value="no"/>
+               <option id="TRDC_IDAU_CR_LKNSVTOR" value="no"/>
+               <option id="TRDC_IDAU_CR_LKSVTAIRCR" value="no"/>
+               <option id="AIRCR_PRIS" value="no"/>
+               <option id="AIRCR_BFHFNMINS" value="no"/>
+               <option id="AIRCR_SYSRESETREQS" value="no"/>
+               <option id="SCR_SLEEPDEEPS" value="no"/>
+               <option id="SHCSR_SECUREFAULTENA" value="no"/>
+               <option id="CPACR_CP0" value="0"/>
+               <option id="CPACR_CP1" value="0"/>
+               <option id="CPACR_CP2" value="0"/>
+               <option id="CPACR_CP3" value="0"/>
+               <option id="CPACR_CP4" value="0"/>
+               <option id="CPACR_CP5" value="0"/>
+               <option id="CPACR_CP6" value="0"/>
+               <option id="CPACR_CP7" value="0"/>
+               <option id="CPACR_CP10" value="0"/>
+               <option id="CPACR_CP11" value="0"/>
+               <option id="NSACR_CP0" value="no"/>
+               <option id="NSACR_CP1" value="no"/>
+               <option id="NSACR_CP2" value="no"/>
+               <option id="NSACR_CP3" value="no"/>
+               <option id="NSACR_CP4" value="no"/>
+               <option id="NSACR_CP5" value="no"/>
+               <option id="NSACR_CP6" value="no"/>
+               <option id="NSACR_CP7" value="no"/>
+               <option id="NSACR_CP10" value="no"/>
+               <option id="NSACR_CP11" value="no"/>
+               <option id="CPPWR_SU0" value="no"/>
+               <option id="CPPWR_SUS0" value="no"/>
+               <option id="CPPWR_SU1" value="no"/>
+               <option id="CPPWR_SUS1" value="no"/>
+               <option id="CPPWR_SU2" value="no"/>
+               <option id="CPPWR_SUS2" value="no"/>
+               <option id="CPPWR_SU3" value="no"/>
+               <option id="CPPWR_SUS3" value="no"/>
+               <option id="CPPWR_SU4" value="no"/>
+               <option id="CPPWR_SUS4" value="no"/>
+               <option id="CPPWR_SU5" value="no"/>
+               <option id="CPPWR_SUS5" value="no"/>
+               <option id="CPPWR_SU6" value="no"/>
+               <option id="CPPWR_SUS6" value="no"/>
+               <option id="CPPWR_SU7" value="no"/>
+               <option id="CPPWR_SUS7" value="no"/>
+               <option id="CPPWR_SU10" value="no"/>
+               <option id="CPPWR_SUS10" value="no"/>
+               <option id="CPPWR_SU11" value="no"/>
+               <option id="CPPWR_SUS11" value="no"/>
+               <option id="GPIOA_PCNS" value="no"/>
+               <option id="GPIOA_ICNS" value="no"/>
+               <option id="GPIOA_PCNP" value="no"/>
+               <option id="GPIOA_ICNP" value="no"/>
+               <option id="GPIOB_PCNS" value="no"/>
+               <option id="GPIOB_ICNS" value="no"/>
+               <option id="GPIOB_PCNP" value="no"/>
+               <option id="GPIOB_ICNP" value="no"/>
+               <option id="GPIOC_PCNS" value="no"/>
+               <option id="GPIOC_ICNS" value="no"/>
+               <option id="GPIOC_PCNP" value="no"/>
+               <option id="GPIOC_ICNP" value="no"/>
+               <option id="GPIOD_PCNS" value="no"/>
+               <option id="GPIOD_ICNS" value="no"/>
+               <option id="GPIOD_PCNP" value="no"/>
+               <option id="GPIOD_ICNP" value="no"/>
+            </global_options>
+            <disabled_global_options_groups>
+               <group name="FLW (TRDC)"/>
+               <group name="AIRCR Register (Core SCB)"/>
+               <group name="SCR Register (Core SCB)"/>
+               <group name="SHCR Register (Core SCB)"/>
+               <group name="CPACR Register (Core SCB)"/>
+               <group name="NSACR Register (Core SCB)"/>
+               <group name="CPPWR Register (Core SCnSCB)"/>
+               <group name="GPIOA LOCK Register"/>
+               <group name="GPIOB LOCK Register"/>
+               <group name="GPIOC LOCK Register"/>
+               <group name="GPIOD LOCK Register"/>
+            </disabled_global_options_groups>
+            <mpus>
+               <mpu enabled="false" priv_default_map="false" handler_enabled="false" id="s" generate_code_for_disabled_regions="false">
+                  <attributes>
+                     <group index="0" id="0" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="1" id="1" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="2" id="2" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="3" id="3" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="4" id="4" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="5" id="5" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="6" id="6" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="7" id="7" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                  </attributes>
+                  <regions>
+                     <region start="0" size="32" security="priv" enabled="false" index="0" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="1" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="2" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="3" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="4" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="5" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="6" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="7" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                  </regions>
+               </mpu>
+               <mpu enabled="false" priv_default_map="false" handler_enabled="false" id="ns" generate_code_for_disabled_regions="false">
+                  <attributes>
+                     <group index="0" id="0" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="1" id="1" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="2" id="2" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="3" id="3" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="4" id="4" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="5" id="5" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="6" id="6" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                     <group index="7" id="7" memory_type="device" device="nGnRE">
+                        <regions_properties>
+                           <region_properties id="inner" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                           <region_properties id="outer" cacheable="false" write_back="false" read_allocation="false" write_allocation="false" transientness="false"/>
+                        </regions_properties>
+                     </group>
+                  </attributes>
+                  <regions>
+                     <region start="0" size="32" security="priv" enabled="false" index="0" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="1" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="2" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="3" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="4" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="5" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="6" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                     <region start="0" size="32" security="priv" enabled="false" index="7" executable="false" read_only="false" shareability="non_shareable" attributes_index="0"/>
+                  </regions>
+               </mpu>
+            </mpus>
+            <access_templates>
+               <template id="NO_ACCESS" name="No access" locked="false">
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="ns_user"/>
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="ns_priv"/>
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="s_user"/>
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="s_priv"/>
+               </template>
+               <template id="R_s_priv" name="R for S-Priv" locked="false">
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="ns_user"/>
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="ns_priv"/>
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="s_user"/>
+                  <access read="ALLOW" write="BLOCK" execute="BLOCK" security_level="s_priv"/>
+               </template>
+               <template id="RW_s_priv" name="RW for S-Priv" locked="false">
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="ns_user"/>
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="ns_priv"/>
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="s_user"/>
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="s_priv"/>
+               </template>
+               <template id="RW_s_priv__R_s_user" name="RW for S-Priv, R for S-User" locked="false">
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="ns_user"/>
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="ns_priv"/>
+                  <access read="ALLOW" write="BLOCK" execute="BLOCK" security_level="s_user"/>
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="s_priv"/>
+               </template>
+               <template id="RW_s" name="RW for S" locked="false">
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="ns_user"/>
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="ns_priv"/>
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="s_user"/>
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="s_priv"/>
+               </template>
+               <template id="RW_s__R_ns" name="RW for S, R for NS" locked="false">
+                  <access read="ALLOW" write="BLOCK" execute="BLOCK" security_level="ns_user"/>
+                  <access read="ALLOW" write="BLOCK" execute="BLOCK" security_level="ns_priv"/>
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="s_user"/>
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="s_priv"/>
+               </template>
+               <template id="RW_s__RW_ns_priv" name="RW for S and NS-Priv" locked="false">
+                  <access read="BLOCK" write="BLOCK" execute="BLOCK" security_level="ns_user"/>
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="ns_priv"/>
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="s_user"/>
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="s_priv"/>
+               </template>
+               <template id="ALL" name="All" locked="false">
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="ns_user"/>
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="ns_priv"/>
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="s_user"/>
+                  <access read="ALLOW" write="ALLOW" execute="BLOCK" security_level="s_priv"/>
+               </template>
+            </access_templates>
+         </functional_group>
+      </tee>
+   </tools>
+</configuration>

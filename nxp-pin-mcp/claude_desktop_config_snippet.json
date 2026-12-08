@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "nxp-pin-mcp": {
+      "command": "python",
+      "args": ["C:/path/to/nxp-pin-mcp/server.py"],
+      "env": {}
+    }
+  }
+}
